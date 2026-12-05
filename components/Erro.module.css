@@ -1,0 +1,38 @@
+/* Tela de erro: aparece sem o trilho, porque a falha pode ter vindo dele (ex.: banco fora do ar). */
+
+.tela {
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  padding: var(--e-5);
+}
+
+.cartao {
+  width: 100%;
+  max-width: 520px;
+  padding: var(--e-6);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  background: var(--papel);
+}
+
+.codigo {
+  margin-top: var(--e-4);
+  color: var(--tinta-3);
+  font-size: 0.875rem;
+}
+
+.codigo code {
+  padding: 2px var(--e-1);
+  border-radius: var(--raio-pequeno);
+  background: var(--papel-2);
+  color: var(--tinta-2);
+  font-family: ui-monospace, monospace;
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-3);
+  margin-top: var(--e-5);
+}
