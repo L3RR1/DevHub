@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { io } from "next/cache";
 import { after } from "next/server";
-import { CalendarPlus, Lock, Plus, Star } from "lucide-react";
+import { CalendarPlus, Lock, Plus, Star, Wrench } from "lucide-react";
 import { Casca } from "@/components/Casca";
 import { exigirUsuario } from "@/lib/auth";
 import { proximosEventos } from "@/lib/calendario";
@@ -247,10 +247,12 @@ async function Conteudo() {
           )}
         </div>
 
-        <Link href="/ferramentas/nova" className={estilos.novaFerramenta}>
-          <Plus size={16} aria-hidden="true" />
-          Adicionar ferramenta ao hub
-        </Link>
+        {permissoes.ferramentas.ver && (
+          <Link href="/ferramentas" className={estilos.novaFerramenta}>
+            <Wrench size={16} aria-hidden="true" />
+            Ferramentas: JSON, JWT, UUID, senhas e mais
+          </Link>
+        )}
       </main>
   );
 }

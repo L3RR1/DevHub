@@ -58,7 +58,7 @@ export const PAGINAS: Pagina[] = [
     rota: "/ferramentas",
     acoes: {
       ver: "Usar as ferramentas",
-      configurar: "Adicionar e organizar ferramentas",
+      configurar: "Escolher quais ferramentas aparecem",
     },
   },
 ];

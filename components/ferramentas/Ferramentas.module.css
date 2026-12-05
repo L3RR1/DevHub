@@ -1,0 +1,333 @@
+/* Ferramentas: seção amarela do álbum. O amarelo é claro demais para texto branco,
+   então o texto sobre a faixa usa o fundo escuro do produto. */
+
+/* Página da seção */
+
+.painelAlbum {
+  margin-top: var(--e-5);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  background: var(--papel);
+  overflow: hidden;
+}
+
+.faixaAmarela {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--e-3);
+  padding: var(--e-4) var(--e-5);
+  background: var(--amarelo);
+  color: var(--fundo);
+}
+
+.faixaAmarela h2 {
+  font-size: var(--t-titulo);
+  font-weight: 600;
+}
+
+.contador {
+  font-size: var(--t-pequeno);
+  font-weight: 500;
+}
+
+.contador strong {
+  font-family: var(--font-numero), sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: var(--e-4);
+  padding: var(--e-5);
+  list-style: none;
+}
+
+/* Figurinha de ferramenta */
+
+.figurinha {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto 1fr;
+  column-gap: var(--e-3);
+  row-gap: var(--e-2);
+  height: 100%;
+  padding: var(--e-4);
+  border: 1px solid var(--borda-figurinha);
+  border-radius: var(--raio);
+  background: var(--papel-2);
+  box-shadow: var(--sombra);
+  transition:
+    border-color 160ms var(--ease-saida),
+    transform 160ms var(--ease-saida);
+}
+
+.figurinha:hover {
+  border-color: var(--amarelo-texto);
+  transform: translateY(-2px);
+}
+
+.numero {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--raio-pequeno);
+  background: var(--amarelo-tinta);
+  color: var(--amarelo-texto);
+}
+
+.figurinha strong {
+  align-self: center;
+  font-weight: 600;
+}
+
+.figurinha p {
+  grid-column: 1 / -1;
+  color: var(--tinta-2);
+  font-size: var(--t-pequeno);
+}
+
+.rotuloNumero {
+  color: var(--tinta-3);
+  font-family: var(--font-numero), sans-serif;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.vazio {
+  padding: var(--e-6) var(--e-5);
+  color: var(--tinta-2);
+}
+
+/* Página de uma ferramenta */
+
+.ferramenta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-4);
+  margin-top: var(--e-5);
+}
+
+.bloco {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-3);
+  padding: var(--e-5);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  background: var(--papel);
+}
+
+.bloco > h2 {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.cabecaBloco {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e-2);
+}
+
+.cabecaBloco > h2,
+.cabecaBloco > label,
+.cabecaBloco > span {
+  font-size: var(--t-pequeno);
+  font-weight: 600;
+}
+
+.area {
+  width: 100%;
+  min-height: 160px;
+  padding: var(--e-3);
+  border: 1px solid var(--borda-forte);
+  border-radius: var(--raio);
+  background: var(--fundo);
+  color: var(--tinta);
+  font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  resize: vertical;
+  tab-size: 2;
+  transition: border-color 160ms var(--ease-saida);
+}
+
+.area:hover {
+  border-color: var(--tinta-3);
+}
+
+.area:focus-visible {
+  border-color: var(--roxo-texto);
+}
+
+.area[readonly] {
+  background: var(--papel-2);
+}
+
+.areaBaixa {
+  min-height: 96px;
+}
+
+.mono {
+  font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+.barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--e-3);
+}
+
+.opcao {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e-2);
+  cursor: pointer;
+  user-select: none;
+}
+
+/* Alternador (codificar / decodificar) */
+
+.segmento {
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid var(--borda-forte);
+  border-radius: var(--raio);
+  background: var(--fundo);
+}
+
+.segmento label {
+  position: relative;
+  padding: 6px var(--e-3);
+  border-radius: var(--raio-pequeno);
+  color: var(--tinta-2);
+  font-size: var(--t-pequeno);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.segmento input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.segmento label:has(input:checked) {
+  background: var(--roxo);
+  color: var(--sobre-cor);
+}
+
+.segmento label:has(input:focus-visible) {
+  outline: 3px solid var(--amarelo);
+  outline-offset: 2px;
+}
+
+/* Lista de resultados (rótulo · valor · copiar) */
+
+.resultados {
+  list-style: none;
+}
+
+.resultado {
+  display: grid;
+  grid-template-columns: minmax(110px, 160px) 1fr auto;
+  align-items: center;
+  gap: var(--e-3);
+  padding: var(--e-3) 0;
+  border-top: 1px solid var(--borda);
+}
+
+.resultado:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.resultado > span:first-child {
+  color: var(--tinta-2);
+  font-size: var(--t-pequeno);
+  font-weight: 600;
+}
+
+.nota {
+  color: var(--tinta-3);
+  font-size: var(--t-pequeno);
+}
+
+.statusOk {
+  color: var(--verde-texto);
+}
+
+.statusRuim {
+  color: var(--vermelho-texto);
+}
+
+.senha {
+  padding: var(--e-4);
+  border: 1px solid var(--borda-forte);
+  border-radius: var(--raio);
+  background: var(--fundo);
+  font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+  font-size: 1.25rem;
+  letter-spacing: 0.02em;
+  overflow-wrap: anywhere;
+}
+
+.faixaNumero {
+  width: 100%;
+  accent-color: var(--roxo);
+}
+
+/* Configurar */
+
+.listaConfig {
+  list-style: none;
+}
+
+.itemConfig {
+  display: flex;
+  align-items: center;
+  gap: var(--e-3);
+  padding: var(--e-3) var(--e-5);
+  border-top: 1px solid var(--borda);
+}
+
+.itemConfig:first-child {
+  border-top: 0;
+}
+
+.itemConfig label {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--e-3);
+  cursor: pointer;
+}
+
+.itemConfig small {
+  display: block;
+  color: var(--tinta-3);
+  font-size: var(--t-pequeno);
+}
+
+@media (max-width: 640px) {
+  .resultado {
+    grid-template-columns: 1fr auto;
+  }
+
+  .resultado > span:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .bloco {
+    padding: var(--e-4);
+  }
+}
