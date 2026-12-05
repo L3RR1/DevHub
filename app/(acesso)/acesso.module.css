@@ -1,0 +1,353 @@
+.casca {
+  display: grid;
+  grid-template-columns: minmax(320px, 5fr) 7fr;
+  min-height: 100dvh;
+}
+
+/* Capa do álbum: o núcleo roxo */
+
+.capa {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--e-6);
+  padding: var(--e-6);
+  background: var(--trilho);
+  color: var(--trilho-texto);
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: var(--e-2);
+  font-family: var(--font-numero), sans-serif;
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+.pilha {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 160px));
+  gap: var(--e-4);
+  align-self: center;
+}
+
+.fig {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-2);
+  min-height: 112px;
+  padding: 0 var(--e-3) var(--e-3) 0;
+  border: 1px solid var(--borda-figurinha);
+  border-radius: var(--raio);
+  background: var(--papel-2);
+  box-shadow: var(--sombra);
+  color: var(--tinta);
+  font-weight: 600;
+  overflow: hidden;
+}
+
+.fig:nth-child(1) { transform: rotate(-3deg); }
+.fig:nth-child(2) { transform: rotate(2deg) translateY(10px); }
+.fig:nth-child(3) { transform: rotate(1.5deg); }
+.fig:nth-child(4) { transform: rotate(-2deg) translateY(10px); }
+
+.fig::before {
+  content: "";
+  display: block;
+  height: 26px;
+  margin-right: calc(-1 * var(--e-3));
+}
+
+.figVerde::before { background: var(--verde); }
+.figVermelho::before { background: var(--vermelho); }
+.figAzul::before { background: var(--azul); }
+.figAmarelo::before { background: var(--amarelo); }
+
+.figNum {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin-top: -26px;
+  border-radius: 0 0 var(--raio-pequeno) 0;
+  background: var(--papel-2);
+  font-family: var(--font-numero), sans-serif;
+  font-size: 1.625rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.fig > :not(.figNum) {
+  padding-left: var(--e-3);
+}
+
+.fig {
+  padding-left: 0;
+}
+
+.lema {
+  color: var(--trilho-texto-2);
+  font-size: var(--t-titulo);
+  font-weight: 500;
+}
+
+/* Área do formulário */
+
+.area {
+  display: grid;
+  place-items: center;
+  padding: var(--e-7) var(--e-5);
+}
+
+.coluna {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-3);
+  width: 100%;
+  max-width: 420px;
+}
+
+.titulo {
+  font-size: var(--t-pagina);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.subtitulo {
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.ajuda {
+  color: var(--tinta-2);
+}
+
+.ajuda strong {
+  color: var(--tinta);
+  font-weight: 600;
+}
+
+.link {
+  color: var(--roxo-texto);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-4);
+  margin-top: var(--e-3);
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.campo > span {
+  font-size: var(--t-pequeno);
+  font-weight: 600;
+}
+
+.campo small {
+  color: var(--tinta-3);
+  font-size: var(--t-pequeno);
+}
+
+.campo input {
+  min-height: 44px;
+  padding: 0 var(--e-3);
+  border: 1px solid var(--borda-forte);
+  border-radius: var(--raio);
+  background: var(--papel);
+  color: var(--tinta);
+  font: inherit;
+  transition: border-color 160ms var(--ease-saida);
+}
+
+.campo input::placeholder {
+  color: var(--tinta-3);
+}
+
+.campo input:hover {
+  border-color: var(--tinta-3);
+}
+
+.campo input:focus-visible {
+  border-color: var(--roxo-texto);
+}
+
+.codigo {
+  font-family: var(--font-numero), sans-serif;
+  font-size: 1.625rem !important;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-align: center;
+}
+
+.oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.botao,
+.botaoSecundario {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--e-2);
+  width: 100%;
+  min-height: 44px;
+  padding: 0 var(--e-4);
+  border-radius: var(--raio);
+  font-weight: 600;
+  transition: background-color 160ms var(--ease-saida), border-color 160ms var(--ease-saida);
+}
+
+.botao {
+  background: var(--roxo);
+  color: var(--sobre-cor);
+  box-shadow: var(--sombra);
+}
+
+.botao:hover {
+  background: var(--roxo-hover);
+}
+
+.botao:disabled {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+.botaoSecundario {
+  border: 1px solid var(--borda-forte);
+  background: var(--papel);
+}
+
+.botaoSecundario:hover {
+  border-color: var(--tinta-3);
+  background: var(--papel-2);
+}
+
+.erro,
+.sucesso {
+  display: flex;
+  align-items: center;
+  gap: var(--e-2);
+  padding: var(--e-3);
+  border-radius: var(--raio);
+  font-size: var(--t-pequeno);
+  font-weight: 500;
+}
+
+.erro {
+  background: var(--vermelho-tinta);
+  color: var(--vermelho-texto);
+}
+
+.sucesso {
+  background: var(--verde-tinta);
+  color: var(--verde-texto);
+}
+
+/* Configuração do MFA */
+
+.passos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-5);
+  margin-top: var(--e-3);
+  padding-left: 1.25rem;
+}
+
+.passos > li::marker {
+  color: var(--roxo-texto);
+  font-family: var(--font-numero), sans-serif;
+  font-weight: 700;
+}
+
+.passoTexto {
+  font-weight: 600;
+}
+
+.qr {
+  width: 200px;
+  margin-top: var(--e-3);
+  padding: var(--e-2);
+  border-radius: var(--raio);
+  background: #ffffff;
+}
+
+.qr svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.manual {
+  margin-top: var(--e-3);
+  color: var(--tinta-2);
+  font-size: var(--t-pequeno);
+}
+
+.manual summary {
+  cursor: pointer;
+  color: var(--roxo-texto);
+  font-weight: 600;
+}
+
+.manual code,
+.codigos {
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+
+.manual code {
+  display: block;
+  margin-top: var(--e-2);
+  color: var(--tinta);
+  font-size: var(--t-corpo);
+  letter-spacing: 0.05em;
+  word-break: break-all;
+}
+
+.codigos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--e-2) var(--e-5);
+  padding: var(--e-4);
+  border: 1px dashed var(--borda-forte);
+  border-radius: var(--raio);
+  list-style: none;
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+}
+
+@media (max-width: 860px) {
+  .casca {
+    grid-template-columns: 1fr;
+  }
+
+  .capa {
+    flex-direction: row;
+    align-items: center;
+    padding: var(--e-4);
+  }
+
+  .pilha,
+  .lema {
+    display: none;
+  }
+
+  .area {
+    place-items: start center;
+    padding: var(--e-6) var(--e-4);
+  }
+}

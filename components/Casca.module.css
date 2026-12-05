@@ -1,0 +1,10 @@
+.casca {
+  display: flex;
+  min-height: 100dvh;
+}
+
+@media (max-width: 900px) {
+  .casca {
+    flex-direction: column;
+  }
+}

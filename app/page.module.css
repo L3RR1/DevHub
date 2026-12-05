@@ -1,150 +1,489 @@
-.page {
-  --background: #fafafa;
-  --foreground: #fff;
-
-  --text-primary: #000;
-  --text-secondary: #666;
-
-  --button-primary-hover: #383838;
-  --button-secondary-hover: #f2f2f2;
-  --button-secondary-border: #ebebeb;
-
-  display: flex;
+.principal {
   flex: 1;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-geist-sans);
-  background-color: var(--background);
+  min-width: 0;
+  max-width: 1360px;
+  padding: var(--e-6) var(--e-6) var(--e-7);
 }
 
-.main {
+/* Topo */
+
+.topo {
   display: flex;
-  flex: 1;
-  width: 100%;
-  max-width: 800px;
-  flex-direction: column;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--e-4);
+  margin-bottom: var(--e-6);
+}
+
+.titulo {
+  font-size: var(--t-pagina);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.data {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--e-3);
+  margin-top: var(--e-1);
+  color: var(--tinta-2);
+}
+
+.acesso {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e-1);
+  padding: 1px var(--e-2);
+  border: 1px solid var(--borda-forte);
+  border-radius: 999px;
+  color: var(--tinta-2);
+  font-size: var(--t-pequeno);
+  font-weight: 500;
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-2);
+}
+
+.botaoPrimario,
+.botaoSecundario {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--e-2);
+  min-height: 40px;
+  padding: 0 var(--e-4);
+  border-radius: var(--raio);
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    background-color 160ms var(--ease-saida),
+    border-color 160ms var(--ease-saida),
+    box-shadow 160ms var(--ease-saida);
+}
+
+.botaoPrimario {
+  background: var(--roxo);
+  color: var(--sobre-cor);
+  box-shadow: var(--sombra);
+}
+
+.botaoPrimario:hover {
+  background: var(--roxo-hover);
+}
+
+.botaoSecundario {
+  border: 1px solid var(--borda-forte);
+  background: var(--papel);
+  color: var(--tinta);
+}
+
+.botaoSecundario:hover {
+  border-color: var(--tinta-3);
+  background: var(--papel-2);
+}
+
+
+/* Grade */
+
+.grade {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--e-5);
+  align-items: start;
+}
+
+.painel {
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  background: var(--papel);
+  overflow: hidden;
+}
+
+.ranking {
+  grid-column: span 7;
+}
+
+.calendario {
+  grid-column: span 5;
+  grid-row: span 2;
+}
+
+.noticias {
+  grid-column: span 7;
+}
+
+.cabecalho {
+  display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  background-color: var(--foreground);
-  padding: 120px 60px;
+  gap: var(--e-3);
+  margin-bottom: var(--e-4);
 }
 
-.intro {
+.cabecalho h2 {
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.sub {
+  margin-top: 2px;
+  color: var(--tinta-2);
+  font-size: var(--t-pequeno);
+}
+
+.selo {
+  flex-shrink: 0;
+  padding: 2px var(--e-2);
+  border-radius: var(--raio-pequeno);
+  background: var(--amarelo-tinta);
+  color: var(--amarelo-texto);
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.mais {
+  display: inline-block;
+  margin: 0 var(--e-5) var(--e-5);
+  color: var(--roxo-texto);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+}
+
+.mais:hover {
+  text-decoration-color: currentColor;
+}
+
+/* Cabeçalho de página do álbum: cada seção tem a sua cor */
+
+.pagina {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--e-3);
+  padding: var(--e-4) var(--e-5);
+  color: var(--sobre-cor);
+}
+
+.pagina h2 {
+  font-size: var(--t-titulo);
+  font-weight: 600;
+}
+
+.paginaVerde {
+  background: var(--verde);
+}
+
+.paginaAzul {
+  background: var(--azul);
+}
+
+.paginaSub {
+  margin-top: 2px;
+  color: var(--verde-sobre);
+  font-size: var(--t-pequeno);
+}
+
+.paginaAzul .paginaSub {
+  color: var(--azul-sobre);
+}
+
+.semQuebra {
+  white-space: nowrap;
+}
+
+.paginaLado {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--e-1);
+}
+
+.contador {
+  color: var(--verde-sobre);
+  font-size: var(--t-pequeno);
+}
+
+.contador strong {
+  color: var(--sobre-cor);
+  font-family: var(--font-numero), sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.vazioRanking {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  text-align: left;
-  gap: 24px;
+  gap: var(--e-1);
+  padding: var(--e-5);
 }
 
-.intro h1 {
-  max-width: 320px;
-  font-size: 40px;
+.vazioRanking .botaoPrimario {
+  margin-top: var(--e-3);
+}
+
+/* Calendário */
+
+.contagem {
+  padding: var(--e-5);
+  background: var(--vermelho);
+  color: var(--sobre-cor);
+}
+
+.contagemRotulo {
+  font-size: var(--t-corpo);
   font-weight: 600;
-  line-height: 48px;
-  letter-spacing: -2.4px;
-  text-wrap: balance;
-  color: var(--text-primary);
+  color: var(--vermelho-sobre);
 }
 
-.intro p {
-  max-width: 440px;
-  font-size: 18px;
-  line-height: 32px;
-  text-wrap: balance;
-  color: var(--text-secondary);
-}
-
-.intro a {
-  font-weight: 500;
-  color: var(--text-primary);
-}
-
-.ctas {
+.contagemNumero {
   display: flex;
-  flex-direction: row;
-  width: 100%;
-  max-width: 440px;
-  gap: 16px;
-  font-size: 14px;
+  align-items: baseline;
+  gap: var(--e-2);
+  margin-top: var(--e-1);
+  font-family: var(--font-numero), sans-serif;
+  font-size: 5.5rem;
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
 }
 
-.ctas a {
+.contagemNumero span {
+  font-size: 1.75rem;
+  letter-spacing: 0;
+}
+
+.contagemNome {
+  margin-top: var(--e-2);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.contagemData {
+  color: var(--vermelho-sobre);
+  font-size: var(--t-pequeno);
+}
+
+.calendario > .cabecalho {
+  margin: var(--e-5) var(--e-5) var(--e-3);
+}
+
+.calendario > .mais {
+  margin-top: var(--e-3);
+}
+
+.agenda {
+  list-style: none;
+  padding: 0 var(--e-5);
+}
+
+.agendaItem {
   display: flex;
-  justify-content: center;
   align-items: center;
-  height: 40px;
-  padding: 0 16px;
-  border-radius: 128px;
-  border: 1px solid transparent;
-  transition: 0.2s;
-  cursor: pointer;
-  width: fit-content;
+  gap: var(--e-3);
+  padding: var(--e-3) 0;
+  border-bottom: 1px solid var(--borda);
+}
+
+.dia {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 46px;
+  padding: var(--e-1) 0;
+  border-radius: var(--raio-pequeno);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.dia strong {
+  font-family: var(--font-numero), sans-serif;
+  font-size: 1.375rem;
+  font-weight: 700;
+}
+
+.dia[data-tom="vermelho"] { background: var(--vermelho-tinta); color: var(--vermelho-texto); }
+.dia[data-tom="azul"] { background: var(--azul-tinta); color: var(--azul-texto); }
+.dia[data-tom="amarelo"] { background: var(--amarelo-tinta); color: var(--amarelo-texto); }
+.dia[data-tom="verde"] { background: var(--verde-tinta); color: var(--verde-texto); }
+.dia[data-tom="roxo"] { background: var(--roxo-tinta); color: var(--roxo-texto); }
+
+a.agendaTitulo:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.agendaTexto {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.agendaTitulo {
+  font-weight: 600;
+}
+
+.agendaMeta {
+  color: var(--tinta-2);
+  font-size: var(--t-pequeno);
+}
+
+.faltam {
+  color: var(--tinta-2);
+  font-size: var(--t-pequeno);
   font-weight: 500;
+  white-space: nowrap;
 }
 
-a.primary {
-  background: var(--text-primary);
-  color: var(--background);
-  gap: 8px;
+/* Notícias */
+
+.vazioNoticias {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--e-4);
+  padding: var(--e-5);
 }
 
-a.secondary {
-  border-color: var(--button-secondary-border);
+.vazioNoticias > div {
+  max-width: 60ch;
 }
 
-/* Enable hover only on non-touch devices */
-@media (hover: hover) and (pointer: fine) {
-  a.primary:hover {
-    background: var(--button-primary-hover);
-    border-color: transparent;
+.vazioTitulo {
+  font-weight: 600;
+}
+
+.manchetes {
+  padding: var(--e-2) var(--e-5) var(--e-3);
+  list-style: none;
+}
+
+.manchetes li {
+  display: grid;
+  grid-template-columns: 9.5rem minmax(0, 1fr);
+  gap: 2px var(--e-4);
+  padding: var(--e-3) 0;
+}
+
+.manchetes li + li {
+  border-top: 1px solid var(--borda);
+}
+
+.temaNoticia {
+  grid-row: span 2;
+  align-self: start;
+  justify-self: start;
+  padding: 2px var(--e-3);
+  border-radius: 999px;
+  background: var(--azul-tinta);
+  color: var(--azul-texto);
+  font-size: var(--t-pequeno);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.temaNoticia:hover {
+  background: var(--azul);
+  color: var(--sobre-cor);
+}
+
+.manchete {
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.manchete:hover {
+  color: var(--azul-texto);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.mancheteMeta {
+  color: var(--tinta-3);
+  font-size: var(--t-pequeno);
+}
+
+.novaFerramenta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e-2);
+  margin-top: var(--e-6);
+  color: var(--tinta-2);
+  font-weight: 600;
+}
+
+.novaFerramenta:hover {
+  color: var(--tinta);
+}
+
+/* Responsivo */
+
+@media (max-width: 1180px) {
+  .ranking,
+  .noticias {
+    grid-column: span 12;
   }
 
-  a.secondary:hover {
-    background: var(--button-secondary-hover);
-    border-color: transparent;
+  .calendario {
+    grid-column: span 12;
+    grid-row: auto;
   }
 }
 
-@media (max-width: 600px) {
-  .main {
-    padding: 48px 24px;
-  }
-
-  .intro {
-    gap: 16px;
-  }
-
-  .intro h1 {
-    font-size: 32px;
-    line-height: 40px;
-    letter-spacing: -1.92px;
+@media (max-width: 900px) {
+  .principal {
+    padding: var(--e-5) var(--e-4) var(--e-7);
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  .logo {
-    filter: invert();
+@media (max-width: 640px) {
+  .pagina {
+    padding: var(--e-4);
   }
 
-  .page {
-    --background: #000;
-    --foreground: #000;
+  .paginaLado {
+    flex-direction: row-reverse;
+    align-items: center;
+    width: 100%;
+    justify-content: space-between;
+  }
 
-    --text-primary: #ededed;
-    --text-secondary: #999;
+  .acoes {
+    width: 100%;
+  }
 
-    --button-primary-hover: #ccc;
-    --button-secondary-hover: #1a1a1a;
-    --button-secondary-border: #1a1a1a;
+  .acoes > * {
+    flex: 1;
+  }
+
+  .contagemNumero {
+    font-size: 4.5rem;
   }
 }
 
-.code {
-  font-family: var(--font-geist-mono);
-  font-size: 0.9em;
-  background: color-mix(in srgb, currentColor 8%, transparent);
-  padding: 0.1em 0.4em;
-  border-radius: 6px;
+@media (max-width: 640px) {
+  .manchetes {
+    padding-inline: var(--e-4);
+  }
+
+  .manchetes li {
+    grid-template-columns: 1fr;
+  }
+
+  .temaNoticia {
+    grid-row: auto;
+  }
 }

@@ -1,0 +1,297 @@
+/* Álbum de figurinhas: compartilhado pela home e pela página de cada ranking. */
+
+.album {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr 1fr;
+  gap: var(--e-3);
+  padding: var(--e-5);
+  list-style: none;
+}
+
+/* Na página do ranking há mais espaço: uma coluna a mais */
+.amplo {
+  grid-template-columns: 1.3fr repeat(3, 1fr);
+  padding: 0;
+}
+.album > li {
+  display: flex;
+  animation: colar 560ms var(--ease-saida) backwards;
+}
+
+.album > li:nth-child(2) { animation-delay: 60ms; }
+.album > li:nth-child(3) { animation-delay: 120ms; }
+.album > li:nth-child(4) { animation-delay: 180ms; }
+.album > li:nth-child(5) { animation-delay: 240ms; }
+.album > li:nth-child(6) { animation-delay: 300ms; }
+.album > li:nth-child(n + 7) { animation-delay: 340ms; }
+
+@keyframes colar {
+  from {
+    transform: translate(3px, 5px) rotate(-1.6deg);
+  }
+}
+
+.figurinha {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  border: 1px solid var(--borda-figurinha);
+  border-radius: var(--raio);
+  background: var(--papel-2);
+  box-shadow: var(--sombra);
+  overflow: hidden;
+  transition: transform 200ms var(--ease-saida), box-shadow 200ms var(--ease-saida);
+}
+
+.figurinha:hover,
+.figurinha:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--borda-forte);
+  box-shadow: var(--sombra-elevada);
+}
+
+.lider .figurinha:focus-visible {
+  border-color: var(--ouro);
+  outline-color: var(--tinta);
+}
+
+/* A faixa da seção, com o número sentado no canto */
+.faixa {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e-2);
+  min-height: 30px;
+  padding: 0 var(--e-3) 0 0;
+  background: var(--verde);
+  color: var(--sobre-cor);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.numero {
+  display: grid;
+  place-items: center;
+  min-width: 38px;
+  height: 38px;
+  margin-bottom: -8px;
+  border-radius: 0 0 var(--raio-pequeno) 0;
+  background: var(--papel-2);
+  color: var(--verde-texto);
+  font-family: var(--font-numero), sans-serif;
+  font-size: 1.625rem;
+  font-weight: 700;
+  line-height: 1;
+  align-self: flex-start;
+}
+
+.figCorpo {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--e-1);
+  padding: var(--e-3);
+}
+
+.figNome {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.figPontosPequeno {
+  margin-top: var(--e-1);
+  font-family: var(--font-numero), sans-serif;
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.figPontosPequeno > span,
+.figPontos > span {
+  margin-left: var(--e-1);
+  color: var(--tinta-2);
+  font-family: var(--font-texto), sans-serif;
+  font-size: var(--t-pequeno);
+  font-weight: 500;
+}
+
+.figRodape {
+  margin-top: auto;
+  padding-top: var(--e-2);
+  color: var(--tinta-2);
+  font-size: var(--t-pequeno);
+}
+
+/* Líder: a figurinha dourada (brilhante) do álbum */
+
+.lider {
+  grid-row: span 2;
+}
+
+.album > .celulaCadastrar {
+  grid-column: 1 / -1;
+}
+
+.lider .figurinha {
+  border: 2px solid var(--ouro);
+  background: var(--ouro-tinta);
+}
+
+.lider .faixa {
+  min-height: 40px;
+  font-size: var(--t-pequeno);
+}
+
+.lider .numero {
+  min-width: 52px;
+  height: 56px;
+  margin-bottom: -16px;
+  background: var(--ouro);
+  color: var(--sobre-ouro);
+  font-size: 2.25rem;
+}
+
+.lider .figCorpo {
+  padding-top: var(--e-5);
+}
+
+.lider .figNome {
+  font-size: 1.25rem;
+}
+
+.figPontos {
+  margin-top: var(--e-2);
+  font-family: var(--font-numero), sans-serif;
+  font-size: 2.75rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+.criterios {
+  display: grid;
+  gap: 2px;
+  margin-top: var(--e-3);
+  font-size: var(--t-pequeno);
+}
+
+.criterios > span {
+  display: flex;
+  justify-content: space-between;
+  padding: 3px 0;
+  border-bottom: 1px solid var(--ouro-filete);
+  color: var(--tinta-2);
+}
+
+.criterios strong {
+  color: var(--tinta);
+  font-weight: 600;
+}
+
+/* Figurinha que falta colar: só o número, contorno tracejado */
+
+.vazia {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--e-1);
+  padding: var(--e-3);
+  border: 2px dashed var(--borda-forte);
+  border-radius: var(--raio);
+}
+
+.numeroVazio {
+  display: grid;
+  place-items: center;
+  min-width: 38px;
+  height: 38px;
+  margin-bottom: var(--e-1);
+  border: 2px dashed var(--borda-forte);
+  border-radius: var(--raio-pequeno);
+  color: var(--tinta-3);
+  font-family: var(--font-numero), sans-serif;
+  font-size: 1.625rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.vazia .figRodape {
+  margin-top: 0;
+  padding-top: 0;
+}
+
+.vazia .botaoContorno {
+  margin-top: auto;
+}
+
+.vazia .figRodape + .botaoContorno {
+  margin-top: var(--e-3);
+}
+
+.cadastrar {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: var(--e-2);
+  min-height: 52px;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  color: var(--verde-texto);
+  font-weight: 600;
+  transition: background-color 160ms var(--ease-saida);
+}
+
+.cadastrar:hover {
+  background: var(--verde-tinta);
+}
+
+
+.botaoContorno {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--e-2);
+  min-height: 34px;
+  padding: 0 var(--e-3);
+  border: 1px solid var(--verde-texto);
+  border-radius: var(--raio);
+  color: var(--verde-texto);
+  font-size: var(--t-pequeno);
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 160ms var(--ease-saida);
+}
+
+.botaoContorno:hover {
+  background: var(--verde-tinta);
+}
+
+@media (max-width: 1180px) {
+  .amplo {
+    grid-template-columns: 1.15fr 1fr 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .album,
+  .amplo {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .album:not(.amplo) {
+    padding: var(--e-4);
+  }
+
+  .lider {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+
+  .criterios {
+    grid-template-columns: 1fr 1fr;
+    column-gap: var(--e-4);
+  }
+}

@@ -1,0 +1,863 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-03T23:51:32.034Z",
+  "title": "Design System: DEVHub",
+  "extensions": {
+    "colorMeta": {
+      "roxo": {
+        "role": "primary",
+        "displayName": "Roxo Núcleo",
+        "canonical": "#6d3ff0",
+        "tonalRamp": [
+          "#0a0917",
+          "#231e46",
+          "#40337f",
+          "#5e49bd",
+          "#7e6ce4",
+          "#a098ef",
+          "#c5c3f7",
+          "#ececff"
+        ]
+      },
+      "roxo-hover": {
+        "role": "primary",
+        "displayName": "Roxo Aceso",
+        "canonical": "#7a4ff5",
+        "tonalRamp": [
+          "#0b0917",
+          "#251d46",
+          "#42327e",
+          "#6248bc",
+          "#816be3",
+          "#a297ee",
+          "#c7c2f7",
+          "#edecff"
+        ]
+      },
+      "roxo-texto": {
+        "role": "primary",
+        "displayName": "Lilás",
+        "canonical": "#bba3ff",
+        "tonalRamp": [
+          "#0c0913",
+          "#27203a",
+          "#463868",
+          "#67529b",
+          "#8873bf",
+          "#a89bd3",
+          "#cbc4e6",
+          "#efecfb"
+        ]
+      },
+      "roxo-tinta": {
+        "role": "primary",
+        "displayName": "Tinta Roxa",
+        "canonical": "#2a1c50",
+        "tonalRamp": [
+          "#0b0a11",
+          "#252234",
+          "#423c5e",
+          "#62598b",
+          "#837aaf",
+          "#a59fc6",
+          "#c9c6de",
+          "#eeedf7"
+        ]
+      },
+      "trilho": {
+        "role": "primary",
+        "displayName": "Capa Roxa",
+        "canonical": "#24114f",
+        "tonalRamp": [
+          "#0b0a11",
+          "#252237",
+          "#423b62",
+          "#615792",
+          "#8278b6",
+          "#a49ecc",
+          "#c8c5e1",
+          "#eeedf9"
+        ]
+      },
+      "trilho-hover": {
+        "role": "primary",
+        "displayName": "Capa Roxa Hover",
+        "canonical": "#331a6e",
+        "tonalRamp": [
+          "#0b0a13",
+          "#25213b",
+          "#42396b",
+          "#61539f",
+          "#8275c4",
+          "#a49cd6",
+          "#c8c4e8",
+          "#eeedfc"
+        ]
+      },
+      "trilho-ativo": {
+        "role": "primary",
+        "displayName": "Capa Roxa Ativa",
+        "canonical": "#6d3ff0",
+        "tonalRamp": [
+          "#0a0917",
+          "#231e46",
+          "#40337f",
+          "#5e49bd",
+          "#7e6ce4",
+          "#a098ef",
+          "#c5c3f7",
+          "#ececff"
+        ]
+      },
+      "trilho-texto": {
+        "role": "neutral",
+        "displayName": "Texto da Capa",
+        "canonical": "#efe9ff",
+        "tonalRamp": [
+          "#0b0b0d",
+          "#26242a",
+          "#43404b",
+          "#635e6f",
+          "#847f90",
+          "#a6a3af",
+          "#cac8cf",
+          "#efeef1"
+        ]
+      },
+      "trilho-texto-2": {
+        "role": "neutral",
+        "displayName": "Texto Secundário da Capa",
+        "canonical": "#c3b4ef",
+        "tonalRamp": [
+          "#0c0a10",
+          "#262232",
+          "#443c5b",
+          "#655886",
+          "#8679aa",
+          "#a79fc2",
+          "#cac6db",
+          "#efedf6"
+        ]
+      },
+      "verde": {
+        "role": "secondary",
+        "displayName": "Verde Gramado",
+        "canonical": "#0e7a4b",
+        "tonalRamp": [
+          "#050d08",
+          "#112b1d",
+          "#194d32",
+          "#20724a",
+          "#47956a",
+          "#7fb393",
+          "#b3d2be",
+          "#e5f2ea"
+        ]
+      },
+      "verde-texto": {
+        "role": "secondary",
+        "displayName": "Verde Gramado Texto",
+        "canonical": "#62d6a0",
+        "tonalRamp": [
+          "#040e08",
+          "#0b2c1d",
+          "#054f33",
+          "#00754b",
+          "#32976b",
+          "#75b594",
+          "#afd3bf",
+          "#e4f3ea"
+        ]
+      },
+      "verde-tinta": {
+        "role": "secondary",
+        "displayName": "Tinta Verde",
+        "canonical": "#10291f",
+        "tonalRamp": [
+          "#090c0b",
+          "#1f2723",
+          "#37463f",
+          "#50675d",
+          "#71897e",
+          "#98aaa2",
+          "#c2ccc7",
+          "#ebf0ed"
+        ]
+      },
+      "verde-sobre": {
+        "role": "secondary",
+        "displayName": "Texto sobre Verde",
+        "canonical": "#e4f4ea",
+        "tonalRamp": [
+          "#0a0c0b",
+          "#222624",
+          "#3c443f",
+          "#59655d",
+          "#79867e",
+          "#9ea8a2",
+          "#c5cbc7",
+          "#edefee"
+        ]
+      },
+      "vermelho": {
+        "role": "secondary",
+        "displayName": "Vermelho Feriado",
+        "canonical": "#c81f36",
+        "tonalRamp": [
+          "#160606",
+          "#421315",
+          "#761c23",
+          "#af2232",
+          "#d74b52",
+          "#e88483",
+          "#f5b7b4",
+          "#ffe7e6"
+        ]
+      },
+      "vermelho-texto": {
+        "role": "secondary",
+        "displayName": "Vermelho Feriado Texto",
+        "canonical": "#ff8e9c",
+        "tonalRamp": [
+          "#130809",
+          "#3a1a1e",
+          "#672c35",
+          "#99404e",
+          "#be626e",
+          "#d48f96",
+          "#e8bcc0",
+          "#fce9ea"
+        ]
+      },
+      "vermelho-tinta": {
+        "role": "secondary",
+        "displayName": "Tinta Vermelha",
+        "canonical": "#351219",
+        "tonalRamp": [
+          "#0e0a0a",
+          "#2e2123",
+          "#533a3e",
+          "#7b565b",
+          "#9d767b",
+          "#ba9ca0",
+          "#d6c4c6",
+          "#f4eced"
+        ]
+      },
+      "vermelho-sobre": {
+        "role": "secondary",
+        "displayName": "Texto sobre Vermelho",
+        "canonical": "#ffedf0",
+        "tonalRamp": [
+          "#0c0b0b",
+          "#282424",
+          "#483f41",
+          "#6a5d60",
+          "#8c7e81",
+          "#aca2a4",
+          "#cec7c8",
+          "#f0eeee"
+        ]
+      },
+      "azul": {
+        "role": "secondary",
+        "displayName": "Azul Banca",
+        "canonical": "#2f55d4",
+        "tonalRamp": [
+          "#060b18",
+          "#142248",
+          "#233b83",
+          "#3356c3",
+          "#517aea",
+          "#81a2f3",
+          "#b3c9fa",
+          "#e5efff"
+        ]
+      },
+      "azul-texto": {
+        "role": "secondary",
+        "displayName": "Azul Banca Texto",
+        "canonical": "#a2b7ff",
+        "tonalRamp": [
+          "#090b12",
+          "#1e2438",
+          "#354065",
+          "#4e5d96",
+          "#6e7fba",
+          "#96a3cf",
+          "#c0c8e3",
+          "#eaeefa"
+        ]
+      },
+      "azul-tinta": {
+        "role": "secondary",
+        "displayName": "Tinta Azul",
+        "canonical": "#161f45",
+        "tonalRamp": [
+          "#090b10",
+          "#202432",
+          "#39415a",
+          "#535f85",
+          "#7481a9",
+          "#9aa4c2",
+          "#c2c9db",
+          "#eceef6"
+        ]
+      },
+      "azul-sobre": {
+        "role": "secondary",
+        "displayName": "Texto sobre Azul",
+        "canonical": "#e6ebfa",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#242529",
+          "#3f4249",
+          "#5d616c",
+          "#7e828e",
+          "#a2a5ad",
+          "#c7c9ce",
+          "#eeeef1"
+        ]
+      },
+      "amarelo": {
+        "role": "tertiary",
+        "displayName": "Amarelo Figurinha",
+        "canonical": "#ffcf33",
+        "tonalRamp": [
+          "#0f0b02",
+          "#302300",
+          "#573e00",
+          "#815a00",
+          "#a47c00",
+          "#bea254",
+          "#d8c89c",
+          "#f5eedc"
+        ]
+      },
+      "amarelo-texto": {
+        "role": "tertiary",
+        "displayName": "Amarelo Figurinha Texto",
+        "canonical": "#ffda66",
+        "tonalRamp": [
+          "#0e0b03",
+          "#2e2402",
+          "#533f00",
+          "#7a5d00",
+          "#9d7f09",
+          "#b9a464",
+          "#d5c9a4",
+          "#f3eedf"
+        ]
+      },
+      "amarelo-tinta": {
+        "role": "tertiary",
+        "displayName": "Tinta Amarela",
+        "canonical": "#332a0c",
+        "tonalRamp": [
+          "#0c0b08",
+          "#28251c",
+          "#474230",
+          "#696146",
+          "#8b8267",
+          "#aba591",
+          "#cdc9bd",
+          "#f0eee9"
+        ]
+      },
+      "ouro": {
+        "role": "tertiary",
+        "displayName": "Ouro Brilhante",
+        "canonical": "#f2b705",
+        "tonalRamp": [
+          "#100a02",
+          "#322200",
+          "#5b3c00",
+          "#865700",
+          "#aa7900",
+          "#c3a055",
+          "#dbc79d",
+          "#f6eedc"
+        ]
+      },
+      "ouro-tinta": {
+        "role": "tertiary",
+        "displayName": "Ouro Brilhante Corpo",
+        "canonical": "#2a2210",
+        "tonalRamp": [
+          "#0c0b09",
+          "#28251f",
+          "#474136",
+          "#68604f",
+          "#8a816f",
+          "#aba497",
+          "#ccc9c1",
+          "#f0eeeb"
+        ]
+      },
+      "ouro-filete": {
+        "role": "tertiary",
+        "displayName": "Filete de Ouro",
+        "canonical": "#4d3f16",
+        "tonalRamp": [
+          "#0d0b07",
+          "#292519",
+          "#4a412b",
+          "#6d603d",
+          "#8f815e",
+          "#aea58b",
+          "#cfc9b9",
+          "#f1eee8"
+        ]
+      },
+      "sobre-ouro": {
+        "role": "tertiary",
+        "displayName": "Texto sobre Ouro",
+        "canonical": "#1a1405",
+        "tonalRamp": [
+          "#0c0b09",
+          "#27251f",
+          "#464237",
+          "#676151",
+          "#888271",
+          "#a9a599",
+          "#ccc9c1",
+          "#efeeeb"
+        ]
+      },
+      "fundo": {
+        "role": "neutral",
+        "displayName": "Fundo Noite",
+        "canonical": "#110f18",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#252428",
+          "#424148",
+          "#62606a",
+          "#83818b",
+          "#a5a4ac",
+          "#c9c8cd",
+          "#eeeef0"
+        ]
+      },
+      "papel": {
+        "role": "neutral",
+        "displayName": "Papel",
+        "canonical": "#1a1724",
+        "tonalRamp": [
+          "#0b0b0d",
+          "#252429",
+          "#42404a",
+          "#625f6d",
+          "#83808f",
+          "#a5a3ae",
+          "#c9c8cf",
+          "#eeeef1"
+        ]
+      },
+      "papel-2": {
+        "role": "neutral",
+        "displayName": "Papel da Figurinha",
+        "canonical": "#231f31",
+        "tonalRamp": [
+          "#0b0b0d",
+          "#25242b",
+          "#42404c",
+          "#625e71",
+          "#837f93",
+          "#a5a3b1",
+          "#c9c8d1",
+          "#eeeef2"
+        ]
+      },
+      "borda": {
+        "role": "neutral",
+        "displayName": "Borda",
+        "canonical": "#2e2a3e",
+        "tonalRamp": [
+          "#0b0b0d",
+          "#25242b",
+          "#42404d",
+          "#625e72",
+          "#837f94",
+          "#a5a3b2",
+          "#c9c8d1",
+          "#eeeef2"
+        ]
+      },
+      "borda-forte": {
+        "role": "neutral",
+        "displayName": "Borda Forte",
+        "canonical": "#4a4262",
+        "tonalRamp": [
+          "#0b0a0e",
+          "#26232e",
+          "#433f52",
+          "#635c79",
+          "#847d9c",
+          "#a6a1b8",
+          "#cac7d5",
+          "#efedf3"
+        ]
+      },
+      "borda-figurinha": {
+        "role": "neutral",
+        "displayName": "Borda da Figurinha",
+        "canonical": "#3b3550",
+        "tonalRamp": [
+          "#0b0b0e",
+          "#25242d",
+          "#433f50",
+          "#625d77",
+          "#837e99",
+          "#a6a2b6",
+          "#c9c7d4",
+          "#eeeef3"
+        ]
+      },
+      "tinta": {
+        "role": "neutral",
+        "displayName": "Tinta",
+        "canonical": "#f2eff9",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#252427",
+          "#424146",
+          "#626067",
+          "#838189",
+          "#a6a4aa",
+          "#c9c8cc",
+          "#eeeef0"
+        ]
+      },
+      "tinta-2": {
+        "role": "neutral",
+        "displayName": "Tinta Secundária",
+        "canonical": "#bcb5cf",
+        "tonalRamp": [
+          "#0b0b0d",
+          "#26242b",
+          "#43404d",
+          "#635e72",
+          "#847f94",
+          "#a6a2b2",
+          "#cac7d1",
+          "#efeef2"
+        ]
+      },
+      "tinta-3": {
+        "role": "neutral",
+        "displayName": "Tinta Terciária",
+        "canonical": "#948ca9",
+        "tonalRamp": [
+          "#0b0b0e",
+          "#26232c",
+          "#433f4f",
+          "#635d74",
+          "#857e97",
+          "#a7a2b4",
+          "#cac7d2",
+          "#efeef2"
+        ]
+      },
+      "sobre-cor": {
+        "role": "neutral",
+        "displayName": "Sobre Cor",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "numeral-display": {
+        "displayName": "Numeral Display",
+        "purpose": "Número da contagem regressiva do próximo feriado."
+      },
+      "numeral-display-mobile": {
+        "displayName": "Numeral Display Mobile",
+        "purpose": "A contagem regressiva abaixo de 640px."
+      },
+      "numeral-lg": {
+        "displayName": "Numeral Grande",
+        "purpose": "Pontos da figurinha do líder."
+      },
+      "numeral-lider": {
+        "displayName": "Numeral Líder",
+        "purpose": "Número da figurinha do líder, no chip de ouro."
+      },
+      "numeral": {
+        "displayName": "Numeral",
+        "purpose": "Número da figurinha sentado no canto e da figurinha vazia."
+      },
+      "numeral-sm": {
+        "displayName": "Numeral Pequeno",
+        "purpose": "Pontos das figurinhas comuns e dia nos chips de data."
+      },
+      "marca": {
+        "displayName": "Marca",
+        "purpose": "A palavra DEVHub no trilho."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Saudação no topo da página; também a unidade \"dias\" da contagem."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Título do cabeçalho de página colorido, nome do feriado, nome do líder e contador."
+      },
+      "title-sm": {
+        "displayName": "Title Pequeno",
+        "purpose": "Títulos de bloco dentro de painéis."
+      },
+      "nome": {
+        "displayName": "Nome",
+        "purpose": "Nome na figurinha comum e na figurinha vazia."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Texto corrido, com algarismos tabulares."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Metadados, rodapés de figurinha, subtítulos, pílulas e chips."
+      },
+      "label-xs": {
+        "displayName": "Label Mínimo",
+        "purpose": "Texto da faixa da figurinha, selos e mês nos chips de data."
+      }
+    },
+    "shadows": [
+      {
+        "name": "sombra",
+        "value": "inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 1px 2px rgba(0, 0, 0, 0.35), 0 6px 16px -6px rgba(0, 0, 0, 0.55)",
+        "purpose": "Figurinhas em repouso e botão primário; o brilho interno desenha a borda de cima no escuro."
+      },
+      {
+        "name": "sombra-elevada",
+        "value": "inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 2px 4px rgba(0, 0, 0, 0.4), 0 16px 30px -10px rgba(0, 0, 0, 0.7)",
+        "purpose": "Figurinha em hover ou foco, com translateY(-2px) e borda-forte."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-saida",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Única curva do sistema: transições de estado (160ms em botões e trilho, 200ms na figurinha) e o movimento colar."
+      },
+      {
+        "name": "colar",
+        "value": "560ms ease-saida; from translate(3px, 5px) rotate(-1.6deg); cascata de 60ms por figurinha",
+        "purpose": "Momento de assinatura: a figurinha assenta na página ao entrar. Desligado sob prefers-reduced-motion: reduce."
+      }
+    ],
+    "theme": {
+      "colorScheme": "dark",
+      "only": true,
+      "themeColor": "#24114f",
+      "caretColor": "var(--roxo-texto)",
+      "note": "Somente tema escuro: um único conjunto de tokens em :root, sem tema claro."
+    },
+    "focus": {
+      "ring": "outline: 3px solid var(--amarelo); outline-offset: 2px; border-radius: 4px",
+      "ringOnLeader": "outline-color: var(--tinta) na figurinha do líder",
+      "selection": "background var(--roxo), color var(--sobre-cor)"
+    },
+    "icons": {
+      "library": "lucide-react",
+      "strokeWidth": 2,
+      "sizes": [
+        "13px pílula",
+        "16-17px botões",
+        "18px trilho"
+      ]
+    },
+    "breakpoints": [
+      {
+        "name": "empilhar",
+        "value": "1180px",
+        "purpose": "Seções passam a 12 colunas."
+      },
+      {
+        "name": "trilho-topo",
+        "value": "900px",
+        "purpose": "Trilho roxo vira barra superior sticky, horizontal."
+      },
+      {
+        "name": "album-2col",
+        "value": "640px",
+        "purpose": "Álbum em 2 colunas, líder na linha inteira, contagem em 4.5rem."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botão Primário",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "A ação principal da tela, uma por tela (ex.: Avaliar almoço). Roxo, o núcleo da marca.",
+      "html": "<button class=\"ds-btn-primario\"><svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z\"/></svg>Avaliar almoço</button>",
+      "css": ".ds-btn-primario { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border: 0; border-radius: 6px; background: var(--roxo, #6d3ff0); color: var(--sobre-cor, #ffffff); font-family: Barlow, system-ui, sans-serif; font-size: 0.9375rem; font-weight: 600; cursor: pointer; box-shadow: inset 0 1px 0 rgba(255,255,255,0.04), 0 1px 2px rgba(0,0,0,0.35), 0 6px 16px -6px rgba(0,0,0,0.55); transition: background-color 160ms cubic-bezier(0.16,1,0.3,1); } .ds-btn-primario:hover { background: var(--roxo-hover, #7a4ff5); } .ds-btn-primario:focus-visible { outline: 3px solid var(--amarelo, #ffcf33); outline-offset: 2px; }"
+    },
+    {
+      "name": "Botão Secundário",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Ações de apoio ao lado do primário ou em estados vazios.",
+      "html": "<button class=\"ds-btn-secundario\"><svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M16 2v4M8 2v4M3 10h18M12 14v4M10 16h4\"/></svg>Marcar no calendário</button>",
+      "css": ".ds-btn-secundario { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border: 1px solid var(--borda-forte, #4a4262); border-radius: 6px; background: var(--papel, #1a1724); color: var(--tinta, #f2eff9); font-family: Barlow, system-ui, sans-serif; font-size: 0.9375rem; font-weight: 600; cursor: pointer; transition: background-color 160ms cubic-bezier(0.16,1,0.3,1), border-color 160ms cubic-bezier(0.16,1,0.3,1); } .ds-btn-secundario:hover { border-color: var(--tinta-3, #948ca9); background: var(--papel-2, #231f31); } .ds-btn-secundario:focus-visible { outline: 3px solid var(--amarelo, #ffcf33); outline-offset: 2px; }"
+    },
+    {
+      "name": "Botão de Contorno e Link de Seção",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Ação compacta dentro de uma figurinha vazia (Ser o primeiro) e o link lilás do pé do painel.",
+      "html": "<div class=\"ds-acoes-sec\"><button class=\"ds-btn-contorno\">Ser o primeiro</button><a class=\"ds-link-secao\" href=\"#\">Ver todos os rankings</a></div>",
+      "css": ".ds-acoes-sec { display: flex; align-items: center; gap: 24px; padding: 16px; background: var(--papel, #1a1724); font-family: Barlow, system-ui, sans-serif; } .ds-btn-contorno { display: inline-flex; align-items: center; min-height: 34px; padding: 0 12px; border: 1px solid var(--verde-texto, #62d6a0); border-radius: 6px; background: transparent; color: var(--verde-texto, #62d6a0); font-family: inherit; font-size: 0.8125rem; font-weight: 600; cursor: pointer; transition: background-color 160ms cubic-bezier(0.16,1,0.3,1), border-color 160ms cubic-bezier(0.16,1,0.3,1); } .ds-btn-contorno:hover { border-color: var(--tinta-3, #948ca9); background: var(--papel-2, #231f31); } .ds-btn-contorno:focus-visible, .ds-link-secao:focus-visible { outline: 3px solid var(--amarelo, #ffcf33); outline-offset: 2px; } .ds-link-secao { color: var(--roxo-texto, #bba3ff); font-size: 0.9375rem; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); } .ds-link-secao:hover { text-decoration-color: currentColor; }"
+    },
+    {
+      "name": "Trilho",
+      "kind": "nav",
+      "refersTo": "rail",
+      "description": "Capa do álbum: navegação lateral roxa, com a marca lilás, o ícone de cada seção na variante -texto da sua cor e o avatar roxo.",
+      "html": "<nav class=\"ds-trilho\"><a class=\"ds-trilho-marca\" href=\"#\"><svg width=\"30\" height=\"30\" viewBox=\"0 0 30 30\" aria-hidden=\"true\"><rect x=\"4\" y=\"3\" width=\"22\" height=\"24\" rx=\"3\" fill=\"var(--roxo-texto, #bba3ff)\" transform=\"rotate(-6 15 15)\"/><rect x=\"7.5\" y=\"6.5\" width=\"15\" height=\"17\" rx=\"1.5\" fill=\"none\" stroke=\"var(--trilho, #24114f)\" stroke-width=\"1.6\" transform=\"rotate(-6 15 15)\"/><path d=\"M11 19.5V10.5h3.2a4.5 4.5 0 0 1 0 9Z\" fill=\"var(--trilho, #24114f)\" transform=\"rotate(-6 15 15)\"/></svg>DEVHub</a><a class=\"ds-trilho-item\" aria-current=\"page\" href=\"#\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"var(--trilho-texto, #efe9ff)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\"/><path d=\"M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/></svg>Início</a><a class=\"ds-trilho-item\" href=\"#\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"var(--verde-texto, #62d6a0)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2Z\"/></svg>Rankings</a><a class=\"ds-trilho-item\" href=\"#\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"var(--vermelho-texto, #ff8e9c)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M16 2v4M8 2v4M3 10h18\"/></svg>Calendário</a><a class=\"ds-trilho-item\" href=\"#\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"var(--azul-texto, #a2b7ff)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2\"/><path d=\"M18 14h-8M15 18h-5M10 6h8v4h-8V6Z\"/></svg>Notícias</a><a class=\"ds-trilho-item\" href=\"#\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"var(--amarelo, #ffcf33)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z\"/></svg>Ferramentas</a><div class=\"ds-trilho-usuario\"><span class=\"ds-avatar\">VC</span><span><strong>Você</strong><small>Administrador</small></span></div></nav>",
+      "css": ".ds-trilho { display: flex; flex-direction: column; gap: 2px; width: 240px; padding: 24px 12px; background: var(--trilho, #24114f); color: var(--trilho-texto, #efe9ff); font-family: Barlow, system-ui, sans-serif; font-size: 0.9375rem; } .ds-trilho-marca { display: flex; align-items: center; gap: 8px; padding: 0 8px 24px; color: var(--trilho-texto, #efe9ff); font-family: 'Barlow Condensed', sans-serif; font-size: 1.5rem; font-weight: 700; letter-spacing: 0.01em; text-decoration: none; } .ds-trilho-item { display: flex; align-items: center; gap: 12px; min-height: 40px; padding: 8px 12px; border-radius: 6px; color: var(--trilho-texto-2, #c3b4ef); font-weight: 500; text-decoration: none; transition: background-color 160ms cubic-bezier(0.16,1,0.3,1), color 160ms cubic-bezier(0.16,1,0.3,1); } .ds-trilho-item:hover { background: var(--trilho-hover, #331a6e); color: var(--trilho-texto, #efe9ff); } .ds-trilho-item[aria-current=\"page\"] { background: var(--trilho-ativo, #6d3ff0); color: var(--trilho-texto, #efe9ff); font-weight: 600; } .ds-trilho-item:focus-visible, .ds-trilho-marca:focus-visible { outline: 3px solid var(--amarelo, #ffcf33); outline-offset: 2px; } .ds-trilho-usuario { display: flex; align-items: center; gap: 12px; margin-top: 24px; padding: 12px; border-top: 1px solid var(--trilho-hover, #331a6e); line-height: 1.25; } .ds-trilho-usuario strong { display: block; font-weight: 600; } .ds-trilho-usuario small { color: var(--trilho-texto-2, #c3b4ef); font-size: 0.8125rem; } .ds-avatar { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--roxo, #6d3ff0); color: var(--sobre-cor, #ffffff); font-family: 'Barlow Condensed', sans-serif; font-weight: 700; }"
+    },
+    {
+      "name": "Cabeçalho de Página",
+      "kind": "card",
+      "refersTo": "page-header-rankings",
+      "description": "Topo de cada seção na sua cor de página, com contador e selo de exemplo.",
+      "html": "<section class=\"ds-painel\"><div class=\"ds-pagina\"><div><h2>Ranking do almoço</h2><p class=\"ds-pagina-sub\">Comida ×3 · Preço ×2</p></div><div class=\"ds-pagina-lado\"><p class=\"ds-contador\"><strong>5</strong> de 6 figurinhas coladas</p><span class=\"ds-selo\">Dados de exemplo</span></div></div></section>",
+      "css": ".ds-painel { width: 520px; border: 1px solid var(--borda, #2e2a3e); border-radius: 6px; background: var(--papel, #1a1724); overflow: hidden; font-family: Barlow, system-ui, sans-serif; } .ds-pagina { display: flex; justify-content: space-between; gap: 12px; padding: 16px 24px; background: var(--verde, #0e7a4b); color: var(--sobre-cor, #ffffff); } .ds-pagina h2 { margin: 0; font-size: 1.25rem; font-weight: 600; line-height: 1.15; } .ds-pagina-sub { margin: 2px 0 0; color: var(--verde-sobre, #e4f4ea); font-size: 0.8125rem; } .ds-pagina-lado { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; } .ds-contador { margin: 0; color: var(--verde-sobre, #e4f4ea); font-size: 0.8125rem; } .ds-contador strong { color: var(--sobre-cor, #ffffff); font-family: 'Barlow Condensed', sans-serif; font-size: 1.25rem; font-weight: 700; } .ds-selo { padding: 2px 8px; border-radius: 4px; background: var(--amarelo-tinta, #332a0c); color: var(--amarelo-texto, #ffda66); font-size: 0.75rem; font-weight: 600; white-space: nowrap; }"
+    },
+    {
+      "name": "Figurinha",
+      "kind": "custom",
+      "refersTo": "sticker",
+      "description": "Item de ranking: faixa da cor da seção, número sentado no canto, corpo e rodapé, em papel-2.",
+      "html": "<a class=\"ds-fig\" href=\"#\"><span class=\"ds-fig-faixa\"><span class=\"ds-fig-numero\">2</span>Italiana</span><span class=\"ds-fig-corpo\"><span class=\"ds-fig-nome\">Cantina da Vila</span><span class=\"ds-fig-pontos\">8,3<span>pontos</span></span><span class=\"ds-fig-rodape\">14 avaliações</span></span></a>",
+      "css": ".ds-fig { display: flex; flex-direction: column; width: 190px; border: 1px solid var(--borda-figurinha, #3b3550); border-radius: 6px; background: var(--papel-2, #231f31); color: var(--tinta, #f2eff9); text-decoration: none; overflow: hidden; font-family: Barlow, system-ui, sans-serif; box-shadow: inset 0 1px 0 rgba(255,255,255,0.04), 0 1px 2px rgba(0,0,0,0.35), 0 6px 16px -6px rgba(0,0,0,0.55); transition: transform 200ms cubic-bezier(0.16,1,0.3,1), box-shadow 200ms cubic-bezier(0.16,1,0.3,1); animation: ds-colar 560ms cubic-bezier(0.16,1,0.3,1) both; } .ds-fig:hover, .ds-fig:focus-visible { transform: translateY(-2px); border-color: var(--borda-forte, #4a4262); box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 2px 4px rgba(0,0,0,0.4), 0 16px 30px -10px rgba(0,0,0,0.7); } .ds-fig:focus-visible { outline: 3px solid var(--amarelo, #ffcf33); outline-offset: 2px; } .ds-fig-faixa { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 30px; padding: 0 12px 0 0; background: var(--verde, #0e7a4b); color: var(--sobre-cor, #ffffff); font-size: 0.75rem; font-weight: 600; } .ds-fig-numero { display: grid; place-items: center; align-self: flex-start; min-width: 38px; height: 38px; margin-bottom: -8px; border-radius: 0 0 4px 0; background: var(--papel-2, #231f31); color: var(--verde-texto, #62d6a0); font-family: 'Barlow Condensed', sans-serif; font-size: 1.625rem; font-weight: 700; line-height: 1; } .ds-fig-corpo { display: flex; flex-direction: column; gap: 4px; padding: 12px; } .ds-fig-nome { font-size: 1rem; font-weight: 600; line-height: 1.25; } .ds-fig-pontos { font-family: 'Barlow Condensed', sans-serif; font-size: 1.375rem; font-weight: 700; line-height: 1.1; } .ds-fig-pontos > span { margin-left: 4px; color: var(--tinta-2, #bcb5cf); font-family: Barlow, sans-serif; font-size: 0.8125rem; font-weight: 500; } .ds-fig-rodape { padding-top: 8px; color: var(--tinta-2, #bcb5cf); font-size: 0.8125rem; } @keyframes ds-colar { from { transform: translate(3px, 5px) rotate(-1.6deg); } } @media (prefers-reduced-motion: reduce) { .ds-fig { animation: none; transition: none; } }"
+    },
+    {
+      "name": "Figurinha do Líder",
+      "kind": "custom",
+      "refersTo": "sticker-leader",
+      "description": "A brilhante do álbum: ouro só para o primeiro lugar; no foco o anel passa a tinta.",
+      "html": "<a class=\"ds-lider\" href=\"#\"><span class=\"ds-lider-faixa\"><span class=\"ds-lider-numero\">1</span>Por quilo</span><span class=\"ds-lider-corpo\"><span class=\"ds-lider-nome\">Quilo Bom Prato</span><span class=\"ds-lider-pontos\">8,4<span>pontos</span></span><span class=\"ds-lider-crit\"><span>Comida</span><strong>8,1</strong></span><span class=\"ds-lider-crit\"><span>Preço</span><strong>8,9</strong></span></span></a>",
+      "css": ".ds-lider { display: flex; flex-direction: column; width: 210px; border: 1px solid var(--borda-figurinha, #3b3550); border-radius: 6px; background: var(--papel-2, #231f31); color: var(--tinta, #f2eff9); text-decoration: none; overflow: hidden; font-family: Barlow, system-ui, sans-serif; box-shadow: inset 0 1px 0 rgba(255,255,255,0.04), 0 1px 2px rgba(0,0,0,0.35), 0 6px 16px -6px rgba(0,0,0,0.55); transition: transform 200ms cubic-bezier(0.16,1,0.3,1), box-shadow 200ms cubic-bezier(0.16,1,0.3,1); border: 2px solid var(--ouro, #f2b705); background: var(--ouro-tinta, #2a2210); } .ds-lider:hover, .ds-lider:focus-visible { transform: translateY(-2px); box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 2px 4px rgba(0,0,0,0.4), 0 16px 30px -10px rgba(0,0,0,0.7); } .ds-lider:focus-visible { outline: 3px solid var(--tinta, #f2eff9); outline-offset: 2px; } .ds-lider-faixa { display: flex; align-items: center; justify-content: space-between; min-height: 40px; padding: 0 12px 0 0; background: var(--verde, #0e7a4b); color: var(--sobre-cor, #ffffff); font-size: 0.8125rem; font-weight: 600; } .ds-lider-numero { display: grid; place-items: center; align-self: flex-start; min-width: 52px; height: 56px; margin-bottom: -16px; border-radius: 0 0 4px 0; background: var(--ouro, #f2b705); color: var(--sobre-ouro, #1a1405); font-family: 'Barlow Condensed', sans-serif; font-size: 2.25rem; font-weight: 700; line-height: 1; } .ds-lider-corpo { display: flex; flex-direction: column; gap: 4px; padding: 24px 12px 12px; } .ds-lider-nome { font-size: 1.25rem; font-weight: 600; } .ds-lider-pontos { margin: 8px 0 12px; font-family: 'Barlow Condensed', sans-serif; font-size: 2.75rem; font-weight: 700; line-height: 1; letter-spacing: -0.01em; } .ds-lider-pontos > span { margin-left: 4px; color: var(--tinta-2, #bcb5cf); font-family: Barlow, sans-serif; font-size: 0.8125rem; font-weight: 500; letter-spacing: 0; } .ds-lider-crit { display: flex; justify-content: space-between; padding: 3px 0; border-bottom: 1px solid var(--ouro-filete, #4d3f16); color: var(--tinta-2, #bcb5cf); font-size: 0.8125rem; } .ds-lider-crit strong { color: var(--tinta, #f2eff9); font-weight: 600; }"
+    },
+    {
+      "name": "Falta Colar",
+      "kind": "custom",
+      "refersTo": "sticker-empty",
+      "description": "Espaço tracejado para o item ainda sem avaliação: só o número e a ação.",
+      "html": "<div class=\"ds-vazia\"><span class=\"ds-vazia-numero\">6</span><span class=\"ds-vazia-nome\">Poke da Praça</span><span class=\"ds-vazia-texto\">Falta colar: sem avaliações</span><button class=\"ds-vazia-btn\">Ser o primeiro</button></div>",
+      "css": ".ds-vazia { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; width: 190px; padding: 12px; border: 2px dashed var(--borda-forte, #4a4262); border-radius: 6px; font-family: Barlow, system-ui, sans-serif; color: var(--tinta, #f2eff9); } .ds-vazia-numero { display: grid; place-items: center; min-width: 38px; height: 38px; margin-bottom: 4px; border: 2px dashed var(--borda-forte, #4a4262); border-radius: 4px; color: var(--tinta-3, #948ca9); font-family: 'Barlow Condensed', sans-serif; font-size: 1.625rem; font-weight: 700; line-height: 1; } .ds-vazia-nome { font-size: 1rem; font-weight: 600; } .ds-vazia-texto { color: var(--tinta-2, #bcb5cf); font-size: 0.8125rem; } .ds-vazia-btn { margin-top: 12px; min-height: 34px; padding: 0 12px; border: 1px solid var(--verde-texto, #62d6a0); border-radius: 6px; background: transparent; color: var(--verde-texto, #62d6a0); font: 600 0.8125rem Barlow, sans-serif; cursor: pointer; } .ds-vazia-btn:hover { border-color: var(--tinta-3, #948ca9); background: var(--papel-2, #231f31); } .ds-vazia-btn:focus-visible { outline: 3px solid var(--amarelo, #ffcf33); outline-offset: 2px; }"
+    },
+    {
+      "name": "Contagem do Feriado",
+      "kind": "card",
+      "refersTo": "countdown-calendario",
+      "description": "Cabeçalho vermelho do calendário: dias até o próximo feriado em numeral condensado grande.",
+      "html": "<div class=\"ds-contagem\"><p class=\"ds-contagem-rotulo\">Próximo feriado</p><p class=\"ds-contagem-numero\">22<span>dias</span></p><p class=\"ds-contagem-nome\">Natal</p><p class=\"ds-contagem-data\">Sexta-feira, 25 de dezembro · Feriado nacional</p></div>",
+      "css": ".ds-contagem { width: 380px; padding: 24px; border-radius: 6px 6px 0 0; background: var(--vermelho, #c81f36); color: var(--sobre-cor, #ffffff); font-family: Barlow, system-ui, sans-serif; } .ds-contagem p { margin: 0; } .ds-contagem-rotulo { color: var(--vermelho-sobre, #ffedf0); font-size: 0.9375rem; font-weight: 600; } .ds-contagem-numero { display: flex; align-items: baseline; gap: 8px; margin-top: 4px !important; font-family: 'Barlow Condensed', sans-serif; font-size: 5.5rem; font-weight: 700; line-height: 0.95; letter-spacing: -0.02em; } .ds-contagem-numero span { font-size: 1.75rem; letter-spacing: 0; } .ds-contagem-nome { margin-top: 8px !important; font-size: 1.25rem; font-weight: 600; } .ds-contagem-data { color: var(--vermelho-sobre, #ffedf0); font-size: 0.8125rem; } @media (max-width: 640px) { .ds-contagem-numero { font-size: 4.5rem; } }"
+    },
+    {
+      "name": "Chips de Data e Tema",
+      "kind": "chip",
+      "refersTo": "date-chip-feriado",
+      "description": "Chip de data colorido pelo tipo da marcação (tinta + texto da seção), chip de tema de notícias e selo de exemplo.",
+      "html": "<div class=\"ds-chips\"><span class=\"ds-dia ds-feriado\"><strong>25</strong>jan</span><span class=\"ds-dia ds-evento\"><strong>11</strong>dez</span><span class=\"ds-dia ds-ferias-membro\"><strong>21</strong>dez</span><span class=\"ds-dia ds-ferias-geral\"><strong>28</strong>dez</span><span class=\"ds-tema\">Desenvolvimento</span><span class=\"ds-selo-ex\">Marcações de exemplo</span></div>",
+      "css": ".ds-chips { display: flex; align-items: center; gap: 12px; padding: 16px; background: var(--papel, #1a1724); font-family: Barlow, system-ui, sans-serif; } .ds-dia { display: flex; flex-direction: column; align-items: center; width: 46px; padding: 4px 0; border-radius: 4px; font-size: 0.75rem; font-weight: 600; line-height: 1.1; } .ds-dia strong { font-family: 'Barlow Condensed', sans-serif; font-size: 1.375rem; font-weight: 700; } .ds-feriado { background: var(--vermelho-tinta, #351219); color: var(--vermelho-texto, #ff8e9c); } .ds-evento { background: var(--azul-tinta, #161f45); color: var(--azul-texto, #a2b7ff); } .ds-ferias-membro { background: var(--amarelo-tinta, #332a0c); color: var(--amarelo-texto, #ffda66); } .ds-ferias-geral { background: var(--verde-tinta, #10291f); color: var(--verde-texto, #62d6a0); } .ds-tema { padding: 2px 12px; border-radius: 999px; background: var(--azul-tinta, #161f45); color: var(--azul-texto, #a2b7ff); font-size: 0.8125rem; font-weight: 600; } .ds-selo-ex { padding: 2px 8px; border-radius: 4px; background: var(--amarelo-tinta, #332a0c); color: var(--amarelo-texto, #ffda66); font-size: 0.75rem; font-weight: 600; white-space: nowrap; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "O Álbum do Time",
+    "overview": "O DEVHub é um álbum de figurinhas de Copa do time, impresso no escuro. A capa é o trilho lateral roxo-profundo, e o roxo é o núcleo do produto: estrutura, marca e ação primária. Cada ferramenta é uma seção do álbum com a sua cor de página (rankings verde, calendário vermelho, notícias azul, ferramentas amarelo); cada lugar, data ou pessoa é uma figurinha numerada que vai sendo colada. O sistema recusa o painel genérico de cartões cinza com um único acento azul: o roxo segura a casa, e as cores de página identificam a seção, não decoram.\n\nO álbum vive dentro de uma interface de uso diário, em modo Operate e somente em tema escuro. Os controles são padrão (botões, links, listas) e a densidade é de ferramenta de trabalho: painéis em papel violeta-escuro sobre um fundo quase preto arroxeado, figurinhas um degrau mais claras, cantos de 6px, sombras curtas com um brilho fino no topo. A personalidade fica concentrada em poucos lugares bem definidos: a capa roxa, o cabeçalho colorido de cada página, a anatomia da figurinha, os números condensados e um único momento de movimento, o \"colar\".\n\nConteúdo de exemplo nunca se passa por dado real: todo bloco com dados de exemplo leva o selo amarelo \"Dados de exemplo\" (ou \"Marcações de exemplo\"). Estados vazios são honestos e mostram o que falta, como a figurinha tracejada que ainda falta colar.",
+    "keyCharacteristics": [
+      "Somente tema escuro: um único conjunto de tokens, sem tema claro.",
+      "Trilho lateral roxo fixo como capa do álbum, com a marca lilás e o ícone de cada seção na cor da sua página.",
+      "Roxo como núcleo: capa, marca, avatar, item ativo, botão primário, links e seleção.",
+      "Cada seção abre com um cabeçalho de página na sua cor, em bloco cheio com texto branco.",
+      "Figurinha com faixa da cor da seção, número sentado no canto, corpo e rodapé.",
+      "Ouro reservado à figurinha do líder; espaço tracejado \"falta colar\" só com o número.",
+      "Números condensados e pesados (Barlow Condensed) para posições, pontos, contagens e datas.",
+      "Um só movimento de assinatura: a figurinha \"colando\" ao entrar, desligado com movimento reduzido."
+    ],
+    "rules": [
+      {
+        "name": "The Núcleo Roxo Rule",
+        "body": "O roxo é o núcleo do DEVHub: estrutura (trilho), marca, avatar, item ativo, ação primária, links e seleção. Verde, vermelho, azul e amarelo são cores de apoio e nunca tomam o lugar do roxo na ação primária ou na estrutura; o roxo, por sua vez, nunca vira cor de página de uma seção.",
+        "section": "colors"
+      },
+      {
+        "name": "The Somente Escuro Rule",
+        "body": "O DEVHub só tem tema escuro. Há um único conjunto de tokens em `:root`, com `color-scheme: dark` e theme-color igual a trilho; nada de tokens claros, de ramo `prefers-color-scheme: light` ou de alternador de tema. Profundidade se faz por degraus: fundo, papel, papel-2.",
+        "section": "colors"
+      },
+      {
+        "name": "The Cor de Página Rule",
+        "body": "Cada cor de seção pertence a uma ferramenta e só a ela: verde para rankings, vermelho para calendário, azul para notícias, amarelo para ferramentas. Uma ferramenta nova recebe a sua própria cor de página; não pega emprestada a de outra. Texto colorido sobre o escuro usa a variante -texto da seção, nunca a cor cheia.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ouro Único Rule",
+        "body": "O ouro marca apenas a figurinha do líder. Nunca é usado como amarelo genérico, foco, selo ou destaque; o amarelo das ferramentas é outra cor (amarelo) e os dois não se trocam.",
+        "section": "colors"
+      },
+      {
+        "name": "The Selo de Exemplo Rule",
+        "body": "Todo bloco com dados que não são reais leva o selo em amarelo-tinta com amarelo-texto, no cabeçalho da seção.",
+        "section": "colors"
+      },
+      {
+        "name": "The Número Condensado Rule",
+        "body": "Posições, pontos, contagens e dias são sempre Barlow Condensed 700. A unidade ao lado do número (\"pontos\", \"dias\") volta para Barlow em tamanho de label, cor tinta-2.",
+        "section": "typography"
+      },
+      {
+        "name": "The Sem Sobrelinha Rule",
+        "body": "Títulos não ganham sobrelinha nem rótulo em caixa alta acima deles; o cabeçalho de página colorido já diz de que seção se trata.",
+        "section": "typography"
+      },
+      {
+        "name": "The Figurinha Tem Volume Rule",
+        "body": "Só a figurinha e o botão primário têm sombra. Painéis, cabeçalhos de página, chips e botões secundários ficam planos.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do tratar o roxo como núcleo: trilho, marca, avatar, item ativo, botão primário, links (roxo-texto) e seleção.",
+      "Do escrever todo valor de cor como token de `:root`, em um único conjunto escuro.",
+      "Do criar profundidade por degraus tonais: fundo, papel para painéis, papel-2 para figurinhas.",
+      "Do abrir cada seção com o cabeçalho de página na sua cor (verde rankings, vermelho calendário, azul notícias, amarelo ferramentas) e texto sobre-cor.",
+      "Do usar a variante -texto da seção para texto e ícones coloridos sobre o escuro, e a variante -tinta para fundos de chip.",
+      "Do desenhar itens ordenados ou colecionáveis como figurinhas: faixa da cor da seção, número sentado no canto, corpo e rodapé.",
+      "Do mostrar o item ainda sem dados como figurinha \"falta colar\": contorno tracejado de 2px em borda-forte, só o número e uma ação para preencher.",
+      "Do usar Barlow Condensed 700 em todo número de posição, ponto, contagem e dia.",
+      "Do marcar todo dado de exemplo com o selo amarelo-tinta \"Dados de exemplo\".",
+      "Do colorir chips de data pelo tipo da marcação (feriado vermelho, evento azul, férias de membro amarelo, férias gerais verde).",
+      "Do manter os controles padrão do modo Operate: botões de 40px, cantos de 6px, um único botão primário roxo por tela.",
+      "Do desligar toda animação e transição sob `prefers-reduced-motion: reduce`."
+    ],
+    "donts": [
+      "Don't criar tema claro, tokens claros ou ramo `prefers-color-scheme: light`.",
+      "Don't pôr uma cor de apoio (verde, vermelho, azul, amarelo) na ação primária ou na estrutura, nem usar o roxo como cor de página de uma seção.",
+      "Don't escrever hex solto em componente; toda cor sai de um token.",
+      "Don't usar ouro fora da figurinha do líder, nem trocar ouro e amarelo entre si.",
+      "Don't reaproveitar a cor de página de uma seção em outra ferramenta.",
+      "Don't voltar ao painel genérico de cartões cinza com um único acento azul.",
+      "Don't pôr sombra em painéis, cabeçalhos ou chips; o volume é só da figurinha e do botão primário.",
+      "Don't criar novos momentos de movimento decorativo; o \"colar\" é o único.",
+      "Don't apresentar nomes, notas ou marcações inventados como se fossem dados reais.",
+      "Don't colocar sobrelinha ou rótulo em caixa alta acima dos títulos."
+    ]
+  }
+}

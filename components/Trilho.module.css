@@ -1,0 +1,188 @@
+.trilho {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-1);
+  width: 240px;
+  height: 100dvh;
+  padding: var(--e-5) var(--e-3);
+  background: var(--trilho);
+  color: var(--trilho-texto);
+  overflow-y: auto;
+  scrollbar-color: var(--trilho-ativo) transparent;
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: var(--e-2);
+  padding: 0 var(--e-2) var(--e-5);
+  font-family: var(--font-numero), sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.lista {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--e-3);
+  min-height: 40px;
+  padding: var(--e-2) var(--e-3);
+  border-radius: var(--raio);
+  color: var(--trilho-texto-2);
+  font-weight: 500;
+  transition: background-color 160ms var(--ease-saida), color 160ms var(--ease-saida);
+}
+
+.item:hover {
+  background: var(--trilho-hover);
+  color: var(--trilho-texto);
+}
+
+.item[aria-current="page"] {
+  background: var(--trilho-ativo);
+  color: var(--trilho-texto);
+  font-weight: 600;
+}
+
+.grupo {
+  margin: var(--e-6) var(--e-3) var(--e-2);
+  color: var(--trilho-texto-2);
+  font-size: var(--t-pequeno);
+  font-weight: 600;
+}
+
+.usuario {
+  display: flex;
+  align-items: center;
+  gap: var(--e-3);
+  margin-top: auto;
+  padding: var(--e-3);
+  border-top: 1px solid var(--trilho-hover);
+  line-height: 1.25;
+}
+
+.usuario strong {
+  display: block;
+  font-weight: 600;
+}
+
+.usuario small {
+  color: var(--trilho-texto-2);
+  font-size: var(--t-pequeno);
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--roxo);
+  color: var(--sobre-cor);
+  font-family: var(--font-numero), sans-serif;
+  font-weight: 700;
+}
+
+@media (max-width: 900px) {
+  .trilho {
+    position: sticky;
+    z-index: 10;
+    flex-direction: row;
+    align-items: center;
+    width: 100%;
+    height: auto;
+    padding: var(--e-2) var(--e-3);
+    overflow-x: auto;
+    scroll-padding-inline: var(--e-3);
+  }
+
+  /* Indica que há mais itens à direita sem deixar a barra transparente */
+  .trilho::after {
+    content: "";
+    position: sticky;
+    right: calc(-1 * var(--e-3));
+    flex: 0 0 40px;
+    align-self: stretch;
+    margin: calc(-1 * var(--e-2)) calc(-1 * var(--e-3)) calc(-1 * var(--e-2)) -40px;
+    background: linear-gradient(to right, transparent, var(--trilho));
+    pointer-events: none;
+  }
+
+  .marca {
+    padding: 0 var(--e-3) 0 var(--e-1);
+  }
+
+  .lista {
+    flex-direction: row;
+  }
+
+  .item {
+    white-space: nowrap;
+  }
+
+  .grupo,
+  .usuarioTexto {
+    display: none;
+  }
+
+  /* No celular o bloco do usuário vira só avatar + sair, no fim da barra */
+  .usuario {
+    margin: 0 0 0 auto;
+    padding: 0 0 0 var(--e-2);
+    border-top: 0;
+  }
+}
+
+.usuarioTexto {
+  flex: 1;
+  min-width: 0;
+}
+
+.usuarioTexto strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sair {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--raio);
+  color: var(--trilho-texto-2);
+  transition: background-color 160ms var(--ease-saida), color 160ms var(--ease-saida);
+}
+
+.sair:hover {
+  background: var(--trilho-hover);
+  color: var(--trilho-texto);
+}
+
+.entrar {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e-2);
+  min-height: 36px;
+  padding: 0 var(--e-3);
+  border-radius: var(--raio);
+  background: var(--roxo);
+  color: var(--sobre-cor);
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 160ms var(--ease-saida);
+}
+
+.entrar:hover {
+  background: var(--roxo-hover);
+}
