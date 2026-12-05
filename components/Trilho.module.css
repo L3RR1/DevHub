@@ -81,16 +81,35 @@
   font-size: var(--t-pequeno);
 }
 
-.avatar {
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  background: var(--roxo);
-  color: var(--sobre-cor);
-  font-family: var(--font-numero), sans-serif;
-  font-weight: 700;
+/* Avatar + nome levam a Minha conta */
+.conta {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--e-3);
+  min-width: 0;
+  margin: calc(-1 * var(--e-1));
+  padding: var(--e-1);
+  border-radius: var(--raio);
+  color: inherit;
+  transition: background-color 160ms var(--ease-saida);
+}
+
+.conta:hover {
+  background: var(--trilho-hover);
+}
+
+.conta[aria-current="page"] {
+  background: var(--trilho-hover);
+}
+
+.oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 @media (max-width: 900px) {

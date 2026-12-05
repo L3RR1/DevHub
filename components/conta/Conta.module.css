@@ -1,0 +1,222 @@
+/* Minha conta: área pessoal, sem cor de seção (é estrutura, então fica no roxo do núcleo). */
+
+.bloco {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-4);
+  padding: var(--e-5);
+}
+
+.bloco + .bloco {
+  border-top: 1px solid var(--borda);
+}
+
+.bloco > h3 {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.bloco > h3 + p {
+  margin-top: calc(-1 * var(--e-3));
+  color: var(--tinta-2);
+  font-size: var(--t-pequeno);
+}
+
+/* Foto */
+
+.foto {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--e-5);
+}
+
+.fotoAcoes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-2);
+}
+
+.fotoBotoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-2);
+}
+
+.arquivo {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.arquivo:focus-visible + label {
+  outline: 3px solid var(--amarelo);
+  outline-offset: 2px;
+}
+
+.nota {
+  color: var(--tinta-3);
+  font-size: var(--t-pequeno);
+}
+
+/* Formulários empilhados */
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-3);
+  max-width: 420px;
+}
+
+.linha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--e-3);
+}
+
+.linha > label {
+  flex: 1 1 200px;
+}
+
+.codigoApp {
+  width: 140px;
+  font-family: var(--font-numero), sans-serif;
+  font-size: 1.25rem;
+  letter-spacing: 0.15em;
+  text-align: center;
+}
+
+.somenteLeitura {
+  color: var(--tinta-2);
+}
+
+/* Status do MFA */
+
+.status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--e-2) var(--e-4);
+}
+
+.contagem {
+  font-family: var(--font-numero), sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.alerta {
+  color: var(--amarelo-texto);
+}
+
+/* Códigos de recuperação */
+
+.codigos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, max-content));
+  gap: var(--e-2) var(--e-6);
+  padding: var(--e-4) var(--e-5);
+  border: 1px dashed var(--borda-forte);
+  border-radius: var(--raio);
+  background: var(--fundo);
+  font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+  font-size: 1rem;
+  list-style: none;
+}
+
+/* QR code da troca de app */
+
+.qr {
+  width: 184px;
+  height: 184px;
+  padding: var(--e-2);
+  border-radius: var(--raio);
+  background: #fff;
+}
+
+.qr svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.chave {
+  display: inline-block;
+  margin-top: var(--e-2);
+  padding: var(--e-2) var(--e-3);
+  border-radius: var(--raio-pequeno);
+  background: var(--papel-2);
+  font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+  letter-spacing: 0.04em;
+}
+
+.passos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-4);
+  padding-left: var(--e-5);
+}
+
+.passos > li::marker {
+  color: var(--roxo-texto);
+  font-weight: 700;
+}
+
+/* Sessões */
+
+.sessoes {
+  list-style: none;
+}
+
+.sessao {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--e-3) var(--e-4);
+  padding: var(--e-4) var(--e-5);
+  border-top: 1px solid var(--borda);
+}
+
+.sessao:first-child {
+  border-top: 0;
+}
+
+.sessaoIcone {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--raio);
+  background: var(--papel-2);
+  color: var(--roxo-texto);
+}
+
+.sessaoTexto {
+  flex: 1;
+  min-width: 200px;
+}
+
+.sessaoTexto strong {
+  font-weight: 600;
+}
+
+.sessaoTexto small {
+  display: block;
+  color: var(--tinta-3);
+  font-size: var(--t-pequeno);
+}
+
+.rodapeSessoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e-3);
+  padding: var(--e-4) var(--e-5);
+  border-top: 1px solid var(--borda);
+}

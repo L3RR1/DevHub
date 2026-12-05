@@ -51,12 +51,15 @@ async function Conteudo() {
         senha_temporaria: boolean;
         bloqueado: boolean;
         ultimo_acesso: Date | null;
+        foto_versao: number | null;
       }[]
     >`
       SELECT u.id, u.nome, u.email, u.perfil_id, u.ativo, u.totp_ativo, u.senha_temporaria,
              coalesce(u.bloqueado_ate > now(), false) AS bloqueado,
-             (SELECT max(s.criada_em) FROM sessoes s WHERE s.usuario_id = u.id AND s.mfa_ok) AS ultimo_acesso
+             (SELECT max(s.criada_em) FROM sessoes s WHERE s.usuario_id = u.id AND s.mfa_ok) AS ultimo_acesso,
+             floor(extract(epoch FROM f.atualizada_em))::int AS foto_versao
       FROM usuarios u
+      LEFT JOIN fotos_usuario f ON f.usuario_id = u.id
       ORDER BY u.ativo DESC, lower(u.nome)
     `,
   ]);
@@ -71,6 +74,7 @@ async function Conteudo() {
     senhaTemporaria: l.senha_temporaria,
     bloqueado: l.bloqueado,
     ultimoAcesso: l.ultimo_acesso ? fmtAcesso.format(l.ultimo_acesso) : null,
+    fotoVersao: l.foto_versao,
   }));
   const membro = perfis.find((p) => p.nome === "Membro")?.id ?? perfis.find((p) => p.nome !== "Administrador")?.id;
 

@@ -41,14 +41,17 @@ export async function criarSessao(usuarioId: string, mfaOk: boolean): Promise<vo
 export async function lerSessao(): Promise<Sessao | null> {
   const token = (await cookies()).get(COOKIE_SESSAO)?.value;
   if (!token) return null;
-  const [linha] = await sql<{ usuario_id: string; mfa_ok: boolean }[]>`
-    SELECT s.usuario_id, s.mfa_ok
+  const tokenHash = sha256(token);
+  const [linha] = await sql<{ usuario_id: string; mfa_ok: boolean; desatualizada: boolean }[]>`
+    SELECT s.usuario_id, s.mfa_ok, s.ultimo_uso < now() - interval '5 minutes' AS desatualizada
     FROM sessoes s
     JOIN usuarios u ON u.id = s.usuario_id
-    WHERE s.token_hash = ${sha256(token)} AND s.expira_em > now() AND u.ativo
+    WHERE s.token_hash = ${tokenHash} AND s.expira_em > now() AND u.ativo
   `;
   if (!linha) return null;
-  return { tokenHash: sha256(token), usuarioId: linha.usuario_id, mfaOk: linha.mfa_ok };
+  // Último uso, para a lista de sessões em Minha conta. Grava no máximo a cada 5 minutos.
+  if (linha.desatualizada) await sql`UPDATE sessoes SET ultimo_uso = now() WHERE token_hash = ${tokenHash}`;
+  return { tokenHash, usuarioId: linha.usuario_id, mfaOk: linha.mfa_ok };
 }
 
 /** Marca o MFA como concluído só no banco, sem trocar o cookie (usado ao mostrar os códigos de recuperação). */

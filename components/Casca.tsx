@@ -25,7 +25,7 @@ async function TrilhoDaSessao({ ativo }: { ativo: string }) {
       visiveis={PAGINAS.filter((p) => permissoes[p.chave].ver).map((p) => p.chave)}
       logado={!!usuario}
       administrador={usuario?.administrador}
-      usuario={<BlocoUsuario usuario={usuario} />}
+      usuario={<BlocoUsuario usuario={usuario} ativo={ativo} />}
     />
   );
 }

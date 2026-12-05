@@ -2,8 +2,10 @@ import "server-only";
 import { redirect } from "next/navigation";
 import { hash, verify } from "@node-rs/argon2";
 import * as OTPAuth from "otpauth";
+import { randomInt } from "node:crypto";
+import type postgres from "postgres";
 import { sql } from "./db";
-import { cifrar, decifrar, gerarToken, sha256 } from "./cripto";
+import { cifrar, decifrar, sha256 } from "./cripto";
 import { lerSessao, type Sessao } from "./sessao";
 
 export const SENHA_MINIMO = 12;
@@ -19,6 +21,8 @@ export interface Usuario {
   perfil: string;
   administrador: boolean;
   senhaTemporaria: boolean;
+  /** Muda a cada nova foto (usado na URL, para o navegador não mostrar a antiga). Null sem foto. */
+  fotoVersao: number | null;
 }
 
 interface LinhaUsuario {
@@ -33,6 +37,7 @@ interface LinhaUsuario {
   perfil_id: number;
   perfil: string;
   administrador: boolean;
+  foto_versao: number | null;
 }
 
 /* ---------- Leitura ---------- */
@@ -45,8 +50,11 @@ export async function existeUsuario(): Promise<boolean> {
 async function buscarPorId(id: string): Promise<LinhaUsuario | undefined> {
   const [u] = await sql<LinhaUsuario[]>`
     SELECT u.id, u.nome, u.email, u.senha_hash, u.totp_ativo, u.falhas_login, u.bloqueado_ate,
-           u.senha_temporaria, u.perfil_id, p.nome AS perfil, p.administrador
-    FROM usuarios u JOIN perfis p ON p.id = u.perfil_id
+           u.senha_temporaria, u.perfil_id, p.nome AS perfil, p.administrador,
+           floor(extract(epoch FROM f.atualizada_em))::int AS foto_versao
+    FROM usuarios u
+    JOIN perfis p ON p.id = u.perfil_id
+    LEFT JOIN fotos_usuario f ON f.usuario_id = u.id
     WHERE u.id = ${id} AND u.ativo
   `;
   return u;
@@ -61,6 +69,7 @@ function publico(u: LinhaUsuario): Usuario {
     perfil: u.perfil,
     administrador: u.administrador,
     senhaTemporaria: u.senha_temporaria,
+    fotoVersao: u.foto_versao,
   };
 }
 
@@ -252,10 +261,7 @@ export async function confirmarTotp(usuario: Usuario, codigo: string): Promise<s
     return null;
   }
 
-  const codigos = Array.from({ length: 10 }, () => {
-    const t = gerarToken(6).replace(/[^a-zA-Z0-9]/g, "").toLowerCase().padEnd(8, "x").slice(0, 8);
-    return `${t.slice(0, 4)}-${t.slice(4)}`;
-  });
+  const codigos = novosCodigos();
 
   await sql.begin(async (tx) => {
     await tx`
@@ -263,12 +269,42 @@ export async function confirmarTotp(usuario: Usuario, codigo: string): Promise<s
              totp_ultimo_passo = ${passo}, falhas_login = 0, atualizado_em = now()
       WHERE id = ${usuario.id}
     `;
-    await tx`DELETE FROM codigos_recuperacao WHERE usuario_id = ${usuario.id}`;
-    for (const c of codigos) {
-      await tx`INSERT INTO codigos_recuperacao (usuario_id, codigo_hash) VALUES (${usuario.id}, ${sha256(c)})`;
-    }
+    await gravarCodigos(tx, usuario.id, codigos);
   });
   return codigos;
+}
+
+/* ---------- Códigos de recuperação ---------- */
+
+const ALFABETO_CODIGO = "abcdefghjkmnpqrstuvwxyz23456789";
+
+/** Dez códigos no formato xxxx-xxxx, sem caracteres ambíguos. */
+function novosCodigos(): string[] {
+  return Array.from({ length: 10 }, () => {
+    const t = Array.from({ length: 8 }, () => ALFABETO_CODIGO[randomInt(ALFABETO_CODIGO.length)]).join("");
+    return `${t.slice(0, 4)}-${t.slice(4)}`;
+  });
+}
+
+async function gravarCodigos(tx: postgres.TransactionSql, usuarioId: string, codigos: string[]) {
+  await tx`DELETE FROM codigos_recuperacao WHERE usuario_id = ${usuarioId}`;
+  for (const c of codigos) {
+    await tx`INSERT INTO codigos_recuperacao (usuario_id, codigo_hash) VALUES (${usuarioId}, ${sha256(c)})`;
+  }
+}
+
+/** Troca todos os códigos de recuperação por dez novos (mostrados uma única vez). */
+export async function regenerarCodigos(usuarioId: string): Promise<string[]> {
+  const codigos = novosCodigos();
+  await sql.begin((tx) => gravarCodigos(tx, usuarioId, codigos));
+  return codigos;
+}
+
+export async function codigosRestantes(usuarioId: string): Promise<number> {
+  const [{ total }] = await sql<{ total: number }[]>`
+    SELECT count(*)::int AS total FROM codigos_recuperacao WHERE usuario_id = ${usuarioId} AND usado_em IS NULL
+  `;
+  return total;
 }
 
 /** Confere um código do app ou um código de recuperação. */
@@ -305,4 +341,9 @@ export async function conferirSegundoFator(usuario: Usuario, codigo: string): Pr
 
   await registrarFalha(usuario.id);
   return false;
+}
+
+/** Descarta um segredo TOTP pendente (troca de app cancelada). */
+export async function descartarTotpPendente(usuarioId: string): Promise<void> {
+  await sql`UPDATE usuarios SET totp_segredo_pendente = NULL WHERE id = ${usuarioId}`;
 }

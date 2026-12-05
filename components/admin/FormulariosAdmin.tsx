@@ -15,6 +15,7 @@ import {
   type EstadoAdmin,
 } from "@/app/admin/acoes";
 import { ACOES, PAGINAS, ROTULO_ACAO, type Acao, type ChavePagina, type Permissoes } from "@/lib/paginas";
+import { Avatar } from "@/components/Avatar";
 import estilos from "@/components/Interno.module.css";
 
 const inicial: EstadoAdmin = {};
@@ -378,6 +379,7 @@ export interface LinhaUsuarioDados {
   senhaTemporaria: boolean;
   bloqueado: boolean;
   ultimoAcesso: string | null;
+  fotoVersao: number | null;
 }
 
 export function LinhaUsuario({
@@ -410,9 +412,14 @@ export function LinhaUsuario({
     <>
       <tr>
         <th scope="row">
-          {usuario.nome}
-          {eu && <span className={`${estilos.selo} ${estilos.seloRoxo}`} style={{ marginLeft: "var(--e-2)" }}>Você</span>}
-          <span className={estilos.secundario}>{usuario.email}</span>
+          <span style={{ display: "flex", alignItems: "center", gap: "var(--e-3)" }}>
+            <Avatar usuarioId={usuario.id} nome={usuario.nome} fotoVersao={usuario.fotoVersao} tamanho={32} />
+            <span>
+              {usuario.nome}
+              {eu && <span className={`${estilos.selo} ${estilos.seloRoxo}`} style={{ marginLeft: "var(--e-2)" }}>Você</span>}
+              <span className={estilos.secundario}>{usuario.email}</span>
+            </span>
+          </span>
         </th>
         <td>
           {eu ? (

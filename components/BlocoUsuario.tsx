@@ -2,14 +2,10 @@ import Link from "next/link";
 import { LogIn, LogOut } from "lucide-react";
 import type { Usuario } from "@/lib/auth";
 import { sair } from "@/app/(acesso)/acoes";
+import { Avatar } from "./Avatar";
 import estilos from "./Trilho.module.css";
 
-function iniciais(nome: string) {
-  const partes = nome.trim().split(/\s+/);
-  return ((partes[0]?.[0] ?? "") + (partes.length > 1 ? partes[partes.length - 1][0] : "")).toUpperCase();
-}
-
-export function BlocoUsuario({ usuario }: { usuario: Usuario | null }) {
+export function BlocoUsuario({ usuario, ativo }: { usuario: Usuario | null; ativo?: string }) {
   if (!usuario) {
     return (
       <Link href="/entrar" className={estilos.entrar}>
@@ -20,13 +16,19 @@ export function BlocoUsuario({ usuario }: { usuario: Usuario | null }) {
   }
   return (
     <>
-      <span className={estilos.avatar} aria-hidden="true">
-        {iniciais(usuario.nome)}
-      </span>
-      <span className={estilos.usuarioTexto}>
-        <strong>{usuario.nome}</strong>
-        <small>{usuario.perfil}</small>
-      </span>
+      <Link
+        href="/conta"
+        className={estilos.conta}
+        title="Minha conta"
+        aria-current={ativo === "/conta" ? "page" : undefined}
+      >
+        <Avatar usuarioId={usuario.id} nome={usuario.nome} fotoVersao={usuario.fotoVersao} />
+        <span className={estilos.usuarioTexto}>
+          <strong>{usuario.nome}</strong>
+          <small>{usuario.perfil}</small>
+        </span>
+        <span className={estilos.oculto}>Minha conta</span>
+      </Link>
       <form action={sair}>
         <button type="submit" className={estilos.sair} aria-label="Sair do DEVHub" title="Sair">
           <LogOut size={18} aria-hidden="true" />

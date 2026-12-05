@@ -1,0 +1,18 @@
+.avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--roxo);
+  color: var(--sobre-cor);
+  font-family: var(--font-numero), sans-serif;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.foto {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
