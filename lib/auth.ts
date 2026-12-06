@@ -7,10 +7,15 @@ import type postgres from "postgres";
 import { sql } from "./db";
 import { cifrar, decifrar, sha256 } from "./cripto";
 import { lerSessao, type Sessao } from "./sessao";
+import { comVaga, ipCliente, liberarTentativas, reservarTentativa, ServidorOcupado, type Limite } from "./limites";
 
 export const SENHA_MINIMO = 12;
-const MAX_FALHAS = 5;
-const BLOQUEIO_MINUTOS = 15;
+/** Erros seguidos (por e-mail e IP no login; por conta no segundo fator) antes de esperar. */
+export const MAX_FALHAS = 5;
+/** Tentativas por conta, somando todos os IPs: só um ataque espalhado chega lá. */
+export const MAX_TENTATIVAS_CONTA = 100;
+const MAX_TENTATIVAS_IP = 30;
+const JANELA_MINUTOS = 15;
 const EMISSOR = "DEVHub";
 
 export interface Usuario {
@@ -169,45 +174,52 @@ function obterHashFalso() {
 
 export type ResultadoLogin =
   | { ok: true; usuarioId: string }
-  | { ok: false; motivo: "credenciais" | "bloqueado"; minutos?: number };
+  | { ok: false; motivo: "credenciais" | "bloqueado" | "ocupado"; minutos?: number };
 
-export async function conferirSenha(email: string, senha: string): Promise<ResultadoLogin> {
-  const [u] = await sql<{ id: string; senha_hash: string; falhas_login: number; bloqueado_ate: Date | null }[]>`
-    SELECT id, senha_hash, falhas_login, bloqueado_ate FROM usuarios
-    WHERE lower(email) = lower(${email}) AND ativo
+/**
+ * Limites do login. As chaves não dependem de o e-mail existir, então a resposta "muitas tentativas"
+ * não revela quem tem conta. Quem erra a senha trava o próprio IP para aquele e-mail, não a conta
+ * inteira; a chave da conta só pega ataques espalhados por muitos IPs.
+ */
+function limitesLogin(email: string, ip: string): Limite[] {
+  return [
+    { chave: `ip:${ip}`, maximo: MAX_TENTATIVAS_IP, minutos: JANELA_MINUTOS },
+    { chave: `email-ip:${email}|${ip}`, maximo: MAX_FALHAS, minutos: JANELA_MINUTOS },
+    { chave: `conta:${email}`, maximo: MAX_TENTATIVAS_CONTA, minutos: JANELA_MINUTOS },
+  ];
+}
+
+export async function conferirSenha(emailInformado: string, senha: string): Promise<ResultadoLogin> {
+  const email = emailInformado.trim().toLowerCase().slice(0, 320);
+  const ip = await ipCliente();
+  // A tentativa é contada antes da conferência: requisições simultâneas não passam do limite.
+  const minutos = await reservarTentativa(limitesLogin(email, ip));
+  if (minutos) return { ok: false, motivo: "bloqueado", minutos };
+
+  const [u] = await sql<{ id: string; senha_hash: string }[]>`
+    SELECT id, senha_hash FROM usuarios WHERE lower(email) = ${email} AND ativo
   `;
-  if (!u) {
-    await verify(await obterHashFalso(), senha);
-    return { ok: false, motivo: "credenciais" };
+  let certa: boolean;
+  try {
+    // E-mail inexistente também gasta uma verificação, para levar o mesmo tempo.
+    certa = await comVaga(async () => verify(u ? u.senha_hash : await obterHashFalso(), senha.slice(0, 1024)));
+  } catch (e) {
+    if (e instanceof ServidorOcupado) return { ok: false, motivo: "ocupado" };
+    throw e;
   }
-  if (u.bloqueado_ate && u.bloqueado_ate > new Date()) {
-    return { ok: false, motivo: "bloqueado", minutos: Math.ceil((u.bloqueado_ate.getTime() - Date.now()) / 60000) };
-  }
-  if (!(await verify(u.senha_hash, senha))) {
-    await registrarFalha(u.id);
-    return { ok: false, motivo: "credenciais" };
-  }
-  await sql`UPDATE usuarios SET falhas_login = 0, bloqueado_ate = NULL WHERE id = ${u.id}`;
+  if (!u || !certa) return { ok: false, motivo: "credenciais" };
+
+  // Acertar a senha não zera o contador do segundo fator, que é separado.
+  await liberarTentativas([`email-ip:${email}|${ip}`, `conta:${email}`]);
   return { ok: true, usuarioId: u.id };
 }
 
-async function registrarFalha(usuarioId: string) {
-  await sql`
-    UPDATE usuarios SET
-      falhas_login = CASE WHEN falhas_login + 1 >= ${MAX_FALHAS} THEN 0 ELSE falhas_login + 1 END,
-      bloqueado_ate = CASE WHEN falhas_login + 1 >= ${MAX_FALHAS}
-                           THEN now() + make_interval(mins => ${BLOQUEIO_MINUTOS}) ELSE bloqueado_ate END
-    WHERE id = ${usuarioId}
-  `;
+/** Conta uma tentativa de segundo fator. Devolve os minutos de espera, se passou do limite. */
+function reservarSegundoFator(usuarioId: string): Promise<number | null> {
+  return reservarTentativa([{ chave: `mfa:${usuarioId}`, maximo: MAX_FALHAS, minutos: JANELA_MINUTOS }]);
 }
 
-export async function estaBloqueado(usuarioId: string): Promise<number | null> {
-  const [u] = await sql<{ bloqueado_ate: Date | null }[]>`SELECT bloqueado_ate FROM usuarios WHERE id = ${usuarioId}`;
-  if (u?.bloqueado_ate && u.bloqueado_ate > new Date()) {
-    return Math.ceil((u.bloqueado_ate.getTime() - Date.now()) / 60000);
-  }
-  return null;
-}
+export type ResultadoFator = { ok: true } | { ok: false; minutos?: number };
 
 /* ---------- MFA (TOTP) ---------- */
 
@@ -249,29 +261,37 @@ function passoValido(email: string, base32: string, codigo: string): number | nu
 }
 
 /** Confirma o primeiro código, ativa o MFA e devolve os códigos de recuperação (mostrados uma única vez). */
-export async function confirmarTotp(usuario: Usuario, codigo: string): Promise<string[] | null> {
+export async function confirmarTotp(
+  usuario: Usuario,
+  codigo: string,
+): Promise<{ ok: true; codigos: string[] } | { ok: false; minutos?: number }> {
+  const minutos = await reservarSegundoFator(usuario.id);
+  if (minutos) return { ok: false, minutos };
+
   const [linha] = await sql<{ totp_segredo_pendente: string | null }[]>`
     SELECT totp_segredo_pendente FROM usuarios WHERE id = ${usuario.id}
   `;
-  if (!linha?.totp_segredo_pendente) return null;
+  if (!linha?.totp_segredo_pendente) return { ok: false };
   const pendente = linha.totp_segredo_pendente;
   const passo = passoValido(usuario.email, decifrar(pendente), codigo);
-  if (passo === null) {
-    await registrarFalha(usuario.id);
-    return null;
-  }
+  if (passo === null) return { ok: false };
 
   const codigos = novosCodigos();
-
-  await sql.begin(async (tx) => {
-    await tx`
+  const trocou = await sql.begin(async (tx) => {
+    // Só troca se o segredo pendente ainda é o mesmo que foi conferido.
+    const linhas = await tx`
       UPDATE usuarios SET totp_segredo = ${pendente}, totp_segredo_pendente = NULL, totp_ativo = true,
-             totp_ultimo_passo = ${passo}, falhas_login = 0, atualizado_em = now()
-      WHERE id = ${usuario.id}
+             totp_ultimo_passo = ${passo}, atualizado_em = now()
+      WHERE id = ${usuario.id} AND totp_segredo_pendente = ${pendente}
+      RETURNING id
     `;
+    if (linhas.length === 0) return false;
     await gravarCodigos(tx, usuario.id, codigos);
+    return true;
   });
-  return codigos;
+  if (!trocou) return { ok: false };
+  await liberarTentativas([`mfa:${usuario.id}`]);
+  return { ok: true, codigos };
 }
 
 /* ---------- Códigos de recuperação ---------- */
@@ -308,19 +328,29 @@ export async function codigosRestantes(usuarioId: string): Promise<number> {
 }
 
 /** Confere um código do app ou um código de recuperação. */
-export async function conferirSegundoFator(usuario: Usuario, codigo: string): Promise<boolean> {
-  const limpo = normalizarCodigo(codigo).toLowerCase();
+export async function conferirSegundoFator(usuario: Usuario, codigo: string): Promise<ResultadoFator> {
+  const minutos = await reservarSegundoFator(usuario.id);
+  if (minutos) return { ok: false, minutos };
+  const limpo = normalizarCodigo(codigo).toLowerCase().slice(0, 32);
+  const acertou = async () => {
+    await liberarTentativas([`mfa:${usuario.id}`]);
+    return { ok: true } as const;
+  };
 
   if (/^\d{6}$/.test(limpo)) {
-    const [linha] = await sql<{ totp_segredo: string | null; totp_ultimo_passo: string | null }[]>`
-      SELECT totp_segredo, totp_ultimo_passo FROM usuarios WHERE id = ${usuario.id}
+    const [linha] = await sql<{ totp_segredo: string | null }[]>`
+      SELECT totp_segredo FROM usuarios WHERE id = ${usuario.id}
     `;
-    if (!linha?.totp_segredo) return false;
+    if (!linha?.totp_segredo) return { ok: false };
     const passo = passoValido(usuario.email, decifrar(linha.totp_segredo), limpo);
-    const ultimo = linha.totp_ultimo_passo === null ? -1 : Number(linha.totp_ultimo_passo);
-    if (passo !== null && passo > ultimo) {
-      await sql`UPDATE usuarios SET totp_ultimo_passo = ${passo}, falhas_login = 0 WHERE id = ${usuario.id}`;
-      return true;
+    if (passo !== null) {
+      // A checagem de reuso fica no próprio UPDATE: duas requisições com o mesmo código não passam juntas.
+      const usados = await sql`
+        UPDATE usuarios SET totp_ultimo_passo = ${passo}
+        WHERE id = ${usuario.id} AND (totp_ultimo_passo IS NULL OR totp_ultimo_passo < ${passo})
+        RETURNING id
+      `;
+      if (usados.length > 0) return acertou();
     }
   } else {
     const formatado = limpo.length === 8 ? `${limpo.slice(0, 4)}-${limpo.slice(4)}` : limpo;
@@ -333,14 +363,10 @@ export async function conferirSegundoFator(usuario: Usuario, codigo: string): Pr
       )
       RETURNING id
     `;
-    if (usados.length > 0) {
-      await sql`UPDATE usuarios SET falhas_login = 0 WHERE id = ${usuario.id}`;
-      return true;
-    }
+    if (usados.length > 0) return acertou();
   }
 
-  await registrarFalha(usuario.id);
-  return false;
+  return { ok: false };
 }
 
 /** Descarta um segredo TOTP pendente (troca de app cancelada). */

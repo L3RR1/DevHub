@@ -7,7 +7,6 @@ import {
   confirmarTotp,
   criarPrimeiroAdministrador,
   conferirSenhaAtual,
-  estaBloqueado,
   exigirUsuario,
   trocarSenha,
   exigirSessaoPendente,
@@ -22,6 +21,7 @@ import {
   marcarMfaConcluido,
   promoverSessao,
 } from "@/lib/sessao";
+import { limparLimitesVencidos } from "@/lib/limites";
 
 export interface EstadoFormulario {
   erro?: string;
@@ -72,10 +72,13 @@ export async function entrar(_: EstadoFormulario, dados: FormData): Promise<Esta
         campos: { email },
       };
     }
+    if (resultado.motivo === "ocupado") {
+      return { erro: "O servidor está ocupado agora. Tente de novo em alguns segundos.", campos: { email } };
+    }
     return { erro: "E-mail ou senha incorretos.", campos: { email } };
   }
 
-  await limparSessoesExpiradas();
+  await Promise.all([limparSessoesExpiradas(), limparLimitesVencidos()]);
   await criarSessao(resultado.usuarioId, false);
   redirect("/entrar/verificacao");
 }
@@ -84,13 +87,12 @@ export async function ativarMfa(_: EstadoFormulario, dados: FormData): Promise<E
   const { sessao, usuario, totpAtivo } = await exigirSessaoPendente();
   if (totpAtivo) redirect("/entrar/verificacao");
 
-  const minutos = await estaBloqueado(usuario.id);
-  if (minutos) return { erro: `Muitas tentativas. Tente de novo em ${minutos} min.` };
-
-  const codigos = await confirmarTotp(usuario, texto(dados, "codigo"));
-  if (!codigos) {
+  const r = await confirmarTotp(usuario, texto(dados, "codigo"));
+  if (!r.ok) {
+    if (r.minutos) return { erro: `Muitas tentativas. Tente de novo em ${r.minutos} min.` };
     return { erro: "Código inválido. Confira o horário do celular e digite o código atual do app." };
   }
+  const codigos = r.codigos;
   // O cookie só é trocado em concluirAtivacao, depois que a pessoa guardar os códigos.
   await marcarMfaConcluido(sessao);
   return { codigosRecuperacao: codigos };
@@ -107,10 +109,9 @@ export async function verificar(_: EstadoFormulario, dados: FormData): Promise<E
   const { sessao, usuario, totpAtivo } = await exigirSessaoPendente();
   if (!totpAtivo) redirect("/configurar-mfa");
 
-  const minutos = await estaBloqueado(usuario.id);
-  if (minutos) return { erro: `Muitas tentativas. Tente de novo em ${minutos} min.` };
-
-  if (!(await conferirSegundoFator(usuario, texto(dados, "codigo")))) {
+  const r = await conferirSegundoFator(usuario, texto(dados, "codigo"));
+  if (!r.ok) {
+    if (r.minutos) return { erro: `Muitas tentativas. Tente de novo em ${r.minutos} min.` };
     return { erro: "Código inválido ou já usado." };
   }
   await promoverSessao(sessao);

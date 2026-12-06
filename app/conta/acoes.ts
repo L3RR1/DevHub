@@ -7,7 +7,6 @@ import {
   conferirSenha,
   confirmarTotp,
   descartarTotpPendente,
-  estaBloqueado,
   exigirUsuario,
   prepararTotp,
   regenerarCodigos,
@@ -54,6 +53,7 @@ async function confirmarSenha(usuario: Usuario, senha: string): Promise<string |
   const r = await conferirSenha(usuario.email, senha);
   if (r.ok) return null;
   if (r.motivo === "bloqueado") return `Muitas tentativas. Tente de novo em ${r.minutos} min.`;
+  if (r.motivo === "ocupado") return "O servidor está ocupado agora. Tente de novo em alguns segundos.";
   return "A senha atual não confere.";
 }
 
@@ -117,9 +117,9 @@ export async function mudarSenha(_: EstadoConta, dados: FormData): Promise<Estad
 
 export async function novosCodigos(_: EstadoConta, dados: FormData): Promise<EstadoConta> {
   const { usuario } = await sessaoAtual();
-  const minutos = await estaBloqueado(usuario.id);
-  if (minutos) return { erro: `Muitas tentativas. Tente de novo em ${minutos} min.` };
-  if (!(await conferirSegundoFator(usuario, texto(dados, "codigo")))) {
+  const r = await conferirSegundoFator(usuario, texto(dados, "codigo"));
+  if (!r.ok) {
+    if (r.minutos) return { erro: `Muitas tentativas. Tente de novo em ${r.minutos} min.` };
     return { erro: "Código inválido ou já usado." };
   }
   const codigos = await regenerarCodigos(usuario.id);
@@ -136,6 +136,11 @@ export async function iniciarTrocaApp(_: EstadoConta, dados: FormData): Promise<
 
   // Começa sempre com um segredo novo: nunca reaproveita um pendente antigo.
   await descartarTotpPendente(usuario.id);
+  return qrDoPendente(usuario);
+}
+
+/** QR code e chave do segredo pendente, sempre gerados no servidor. */
+async function qrDoPendente(usuario: Usuario): Promise<EstadoConta> {
   const { uri, chave } = await prepararTotp(usuario);
   const qrSvg = await QRCode.toString(uri, {
     type: "svg",
@@ -146,17 +151,18 @@ export async function iniciarTrocaApp(_: EstadoConta, dados: FormData): Promise<
   return { qrSvg, chave };
 }
 
-export async function confirmarTrocaApp(estado: EstadoConta, dados: FormData): Promise<EstadoConta> {
+export async function confirmarTrocaApp(_: EstadoConta, dados: FormData): Promise<EstadoConta> {
   const { usuario } = await sessaoAtual();
-  const minutos = await estaBloqueado(usuario.id);
-  if (minutos) return { ...estado, erro: `Muitas tentativas. Tente de novo em ${minutos} min.` };
-
-  const codigos = await confirmarTotp(usuario, texto(dados, "codigo"));
-  if (!codigos) {
-    return { ...estado, erro: "Código inválido. Use o código que aparece no app novo." };
+  const r = await confirmarTotp(usuario, texto(dados, "codigo"));
+  if (!r.ok) {
+    // Não devolve o estado que veio do navegador: refaz o QR a partir do segredo pendente guardado.
+    const erro = r.minutos
+      ? `Muitas tentativas. Tente de novo em ${r.minutos} min.`
+      : "Código inválido. Use o código que aparece no app novo.";
+    return { ...(await qrDoPendente(usuario)), erro };
   }
   atualizarPaginas();
-  return { codigos, ok: "App autenticador trocado. O app antigo não funciona mais." };
+  return { codigos: r.codigos, ok: "App autenticador trocado. O app antigo não funciona mais." };
 }
 
 export async function cancelarTrocaApp(): Promise<EstadoConta> {

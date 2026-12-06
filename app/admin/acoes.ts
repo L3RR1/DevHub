@@ -6,6 +6,7 @@ import { randomInt } from "node:crypto";
 import { sql } from "@/lib/db";
 import { exigirAdministrador, hashSenha } from "@/lib/auth";
 import { ACOES, PAGINAS, type ChavePagina } from "@/lib/paginas";
+import { liberarUsuario } from "@/lib/limites";
 
 export interface EstadoAdmin {
   erro?: string;
@@ -169,11 +170,11 @@ export async function criarUsuario(_: EstadoAdmin, dados: FormData): Promise<Est
 }
 
 /** Garante que o alvo existe e não é a própria pessoa (evita o admin se trancar para fora). */
-async function alvoValido(dados: FormData): Promise<{ id: string; nome: string } | { falha: EstadoAdmin }> {
+async function alvoValido(dados: FormData): Promise<{ id: string; nome: string; email: string } | { falha: EstadoAdmin }> {
   const admin = await exigirAdministrador();
   const id = texto(dados, "usuarioId");
   if (id === admin.id) return { falha: { erro: "Você não pode alterar a sua própria conta por aqui." } };
-  const [u] = await sql<{ id: string; nome: string }[]>`SELECT id, nome FROM usuarios WHERE id = ${id}::uuid`.catch(
+  const [u] = await sql<{ id: string; nome: string; email: string }[]>`SELECT id, nome, email FROM usuarios WHERE id = ${id}::uuid`.catch(
     () => [],
   );
   return u ?? { falha: { erro: "Esta conta não existe mais." } };
@@ -208,12 +209,13 @@ export async function redefinirAcesso(_: EstadoAdmin, dados: FormData): Promise<
     await tx`
       UPDATE usuarios SET senha_hash = ${await hashSenha(senha)}, senha_temporaria = true,
              totp_segredo = NULL, totp_segredo_pendente = NULL, totp_ativo = false, totp_ultimo_passo = NULL,
-             falhas_login = 0, bloqueado_ate = NULL, atualizado_em = now()
+             atualizado_em = now()
       WHERE id = ${alvo.id}
     `;
     await tx`DELETE FROM codigos_recuperacao WHERE usuario_id = ${alvo.id}`;
     await tx`DELETE FROM sessoes WHERE usuario_id = ${alvo.id}`;
   });
+  await liberarUsuario(alvo.id, alvo.email);
   atualizarPaginas();
   return { ok: `Acesso de ${alvo.nome} redefinido. No próximo login, a pessoa troca a senha e configura o app autenticador de novo.`, senha };
 }

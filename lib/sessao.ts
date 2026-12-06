@@ -2,6 +2,7 @@ import "server-only";
 import { cookies, headers } from "next/headers";
 import { sql } from "./db";
 import { gerarToken, sha256 } from "./cripto";
+import { ipCliente } from "./limites";
 
 export const COOKIE_SESSAO = "devhub_sessao";
 
@@ -32,7 +33,7 @@ export async function criarSessao(usuarioId: string, mfaOk: boolean): Promise<vo
   await sql`
     INSERT INTO sessoes (token_hash, usuario_id, mfa_ok, expira_em, ip, user_agent)
     VALUES (${sha256(token)}, ${usuarioId}, ${mfaOk}, ${expira},
-            ${h.get("x-forwarded-for")?.split(",")[0]?.trim() ?? null},
+            ${await ipCliente()},
             ${h.get("user-agent")?.slice(0, 300) ?? null})
   `;
   await gravarCookie(token, expira);

@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import { sql } from "@/lib/db";
-import { exigirAdministrador } from "@/lib/auth";
+import { exigirAdministrador, MAX_FALHAS, MAX_TENTATIVAS_CONTA } from "@/lib/auth";
 import { Casca } from "@/components/Casca";
 import { LinhaUsuario, NovoUsuario, type LinhaUsuarioDados } from "@/components/admin/FormulariosAdmin";
 import estilos from "@/components/Interno.module.css";
@@ -55,7 +55,12 @@ async function Conteudo() {
       }[]
     >`
       SELECT u.id, u.nome, u.email, u.perfil_id, u.ativo, u.totp_ativo, u.senha_temporaria,
-             coalesce(u.bloqueado_ate > now(), false) AS bloqueado,
+             EXISTS (
+               SELECT 1 FROM limites_tentativas l
+               WHERE l.janela_ate > now()
+                 AND ((l.chave = 'mfa:' || u.id AND l.tentativas > ${MAX_FALHAS})
+                   OR (l.chave = 'conta:' || lower(u.email) AND l.tentativas > ${MAX_TENTATIVAS_CONTA}))
+             ) AS bloqueado,
              (SELECT max(s.criada_em) FROM sessoes s WHERE s.usuario_id = u.id AND s.mfa_ok) AS ultimo_acesso,
              floor(extract(epoch FROM f.atualizada_em))::int AS foto_versao
       FROM usuarios u
