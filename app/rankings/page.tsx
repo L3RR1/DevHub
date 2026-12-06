@@ -6,6 +6,7 @@ import { plural } from "@/lib/formatos";
 import { Casca } from "@/components/Casca";
 import { Album } from "@/components/rankings/Album";
 import { NovoRanking } from "@/components/rankings/Formularios";
+import { Emblema } from "@/components/Emblema";
 import base from "@/components/Interno.module.css";
 import estilos from "@/components/rankings/Rankings.module.css";
 
@@ -16,7 +17,8 @@ export default function PaginaRankings() {
     <Casca ativo="/rankings">
       <main className={base.principal}>
         <header className={base.topo}>
-          <div>
+          <div className={base.comEmblema}>
+            <Emblema nome="rankings" />
             <h1 className={base.titulo}>Rankings</h1>
             <p className={base.descricao}>
               Cada ranking é uma página do álbum. Toda visita vira uma avaliação, e a nota de cada figurinha é a média

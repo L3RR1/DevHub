@@ -5,6 +5,7 @@ import { exigirVisualizacao } from "@/lib/permissoes";
 import { FERRAMENTAS } from "@/lib/ferramentas";
 import { ferramentasOcultas } from "@/lib/ferramentasOcultas";
 import { Casca } from "@/components/Casca";
+import { Emblema, type NomeEmblema } from "@/components/Emblema";
 import base from "@/components/Interno.module.css";
 import estilos from "@/components/ferramentas/Ferramentas.module.css";
 
@@ -30,7 +31,8 @@ async function Conteudo() {
   return (
     <>
       <header className={base.topo}>
-        <div>
+        <div className={base.comEmblema}>
+          <Emblema nome="ferramentas" />
           <h1 className={base.titulo}>Ferramentas</h1>
           <p className={base.descricao}>
             Utilitários do dia a dia de desenvolvimento. Tudo roda no seu navegador: o que você cola aqui não vai para o
@@ -56,12 +58,10 @@ async function Conteudo() {
           <p className={estilos.vazio}>Nenhuma ferramenta está visível agora.</p>
         ) : (
           <ul className={estilos.grade}>
-            {visiveis.map(({ slug, nome, descricao, Icone }) => (
+            {visiveis.map(({ slug, nome, descricao }) => (
               <li key={slug}>
                 <Link href={`/ferramentas/${slug}`} className={estilos.figurinha}>
-                  <span className={estilos.numero}>
-                    <Icone size={20} aria-hidden="true" />
-                  </span>
+                  <Emblema nome={slug as NomeEmblema} tamanho={48} />
                   <strong>{nome}</strong>
                   <p>{descricao}</p>
                 </Link>

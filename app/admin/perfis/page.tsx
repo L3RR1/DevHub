@@ -7,6 +7,7 @@ import { paginasPublicas, permissoesDoPerfil } from "@/lib/permissoes";
 import { PAGINAS } from "@/lib/paginas";
 import { Casca } from "@/components/Casca";
 import { NovoPerfil, PaginasPublicas } from "@/components/admin/FormulariosAdmin";
+import { Emblema } from "@/components/Emblema";
 import estilos from "@/components/Interno.module.css";
 
 export const metadata = { title: "Perfis de acesso · DEVHub" };
@@ -16,7 +17,8 @@ export default function PaginaPerfis() {
     <Casca ativo="/admin/perfis">
       <main className={estilos.principal}>
         <header className={estilos.topo}>
-          <div>
+          <div className={estilos.comEmblema}>
+            <Emblema nome="perfis" />
             <h1 className={estilos.titulo}>Perfis de acesso</h1>
             <p className={estilos.descricao}>
               Cada pessoa tem um perfil, e o perfil define o que ela pode ver, criar, editar e configurar em cada

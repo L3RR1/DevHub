@@ -83,6 +83,12 @@
   letter-spacing: -0.01em;
 }
 
+/* Emblema da marca acima do título de cada etapa do acesso. */
+.emblema {
+  display: block;
+  margin-bottom: var(--e-3);
+}
+
 .subtitulo {
   font-size: 1.0625rem;
   font-weight: 600;

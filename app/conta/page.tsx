@@ -14,6 +14,7 @@ import {
   TrocarSenha,
   type SessaoVista,
 } from "@/components/conta/Formularios";
+import { Emblema } from "@/components/Emblema";
 import base from "@/components/Interno.module.css";
 import estilos from "@/components/conta/Conta.module.css";
 
@@ -31,7 +32,8 @@ export default function PaginaConta() {
     <Casca ativo="/conta">
       <main className={base.principal}>
         <header className={base.topo}>
-          <div>
+          <div className={base.comEmblema}>
+            <Emblema nome="conta" />
             <h1 className={base.titulo}>Minha conta</h1>
             <p className={base.descricao}>Seus dados, sua senha, a autenticação em duas etapas e onde você está conectado.</p>
           </div>

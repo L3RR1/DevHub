@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { existeUsuario, SENHA_MINIMO } from "@/lib/auth";
 import { lerSessao } from "@/lib/sessao";
 import { FormularioCadastro } from "@/components/acesso/Formularios";
+import { Emblema } from "@/components/Emblema";
 import estilos from "../acesso.module.css";
 
 export const metadata = { title: "Criar conta · DEVHub" };
@@ -35,6 +36,7 @@ async function Cadastro() {
 
   return (
     <>
+      <Emblema nome="conta" tamanho={72} className={estilos.emblema} />
       <h1 className={estilos.titulo}>Criar o primeiro acesso</h1>
       <p className={estilos.ajuda}>
         Esta conta será a de administrador. Depois dela, o cadastro aberto se fecha e as próximas contas são criadas

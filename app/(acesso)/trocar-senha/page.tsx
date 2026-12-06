@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { exigirUsuario, SENHA_MINIMO } from "@/lib/auth";
 import { FormularioTrocarSenha } from "@/components/acesso/Formularios";
+import { Emblema } from "@/components/Emblema";
 import estilos from "../acesso.module.css";
 
 export const metadata = { title: "Trocar senha · DEVHub" };
@@ -17,6 +18,7 @@ async function TrocarSenha() {
   const usuario = await exigirUsuario({ permitirSenhaTemporaria: true });
   return (
     <>
+      <Emblema nome="senha" tamanho={72} className={estilos.emblema} />
       <h1 className={estilos.titulo}>{usuario.senhaTemporaria ? "Crie a sua senha" : "Trocar senha"}</h1>
       <p className={estilos.ajuda}>
         {usuario.senhaTemporaria

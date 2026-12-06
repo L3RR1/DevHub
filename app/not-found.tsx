@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { MapPinOff } from "lucide-react";
+import { Emblema } from "@/components/Emblema";
 import { Casca } from "@/components/Casca";
 import estilos from "@/components/Interno.module.css";
 
@@ -9,7 +9,7 @@ export default function NaoEncontrada() {
   return (
     <Casca ativo="">
       <main className={estilos.principal}>
-        <MapPinOff size={32} color="var(--roxo-texto)" aria-hidden="true" />
+        <Emblema nome="nao-encontrado" tamanho={96} className={estilos.emblemaAviso} />
         <h1 className={estilos.titulo} style={{ marginTop: "var(--e-3)" }}>
           Esta página não existe
         </h1>

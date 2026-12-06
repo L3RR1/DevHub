@@ -1,3 +1,4 @@
+import { Emblema } from "@/components/Emblema";
 import estilos from "./acesso.module.css";
 
 export default function LayoutAcesso({ children }: { children: React.ReactNode }) {
@@ -5,11 +6,7 @@ export default function LayoutAcesso({ children }: { children: React.ReactNode }
     <div className={estilos.casca}>
       <aside className={estilos.capa} aria-hidden="true">
         <div className={estilos.marca}>
-          <svg width="34" height="34" viewBox="0 0 30 30">
-            <rect x="4" y="3" width="22" height="24" rx="3" fill="var(--roxo-texto)" transform="rotate(-6 15 15)" />
-            <rect x="7.5" y="6.5" width="15" height="17" rx="1.5" fill="none" stroke="var(--trilho)" strokeWidth="1.6" transform="rotate(-6 15 15)" />
-            <path d="M11 19.5V10.5h3.2a4.5 4.5 0 0 1 0 9Z" fill="var(--trilho)" transform="rotate(-6 15 15)" />
-          </svg>
+          <Emblema nome="marca" tamanho={34} />
           DEVHub
         </div>
 

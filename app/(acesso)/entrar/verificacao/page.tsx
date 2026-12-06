@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { exigirSessaoPendente } from "@/lib/auth";
 import { FormularioVerificacao } from "@/components/acesso/Formularios";
+import { Emblema } from "@/components/Emblema";
 import estilos from "../../acesso.module.css";
 
 export const metadata = { title: "Verificação · DEVHub" };
@@ -9,6 +10,7 @@ export const metadata = { title: "Verificação · DEVHub" };
 export default function PaginaVerificacao() {
   return (
     <>
+      <Emblema nome="mfa" tamanho={72} className={estilos.emblema} />
       <h1 className={estilos.titulo}>Confirme que é você</h1>
       <Suspense fallback={null}>
         <Verificacao />

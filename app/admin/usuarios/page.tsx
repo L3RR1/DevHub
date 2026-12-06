@@ -3,6 +3,7 @@ import { sql } from "@/lib/db";
 import { exigirAdministrador, MAX_FALHAS, MAX_TENTATIVAS_CONTA } from "@/lib/auth";
 import { Casca } from "@/components/Casca";
 import { LinhaUsuario, NovoUsuario, type LinhaUsuarioDados } from "@/components/admin/FormulariosAdmin";
+import { Emblema } from "@/components/Emblema";
 import estilos from "@/components/Interno.module.css";
 
 export const metadata = { title: "Usuários · DEVHub" };
@@ -20,7 +21,8 @@ export default function PaginaUsuarios() {
     <Casca ativo="/admin/usuarios">
       <main className={estilos.principal}>
         <header className={estilos.topo}>
-          <div>
+          <div className={estilos.comEmblema}>
+            <Emblema nome="usuarios" />
             <h1 className={estilos.titulo}>Usuários</h1>
             <p className={estilos.descricao}>
               Crie as contas do time e escolha o perfil de cada pessoa. Quem recebe uma conta nova entra com uma senha

@@ -9,6 +9,7 @@ import {
   Wrench,
 } from "lucide-react";
 import type { ChavePagina } from "@/lib/paginas";
+import { Emblema } from "@/components/Emblema";
 import estilos from "./Trilho.module.css";
 
 const secoes: { href: string; rotulo: string; Icone: typeof House; cor: string; pagina?: ChavePagina }[] = [
@@ -42,11 +43,7 @@ export function Trilho({ ativo, visiveis, logado = false, administrador = false,
   return (
     <nav className={estilos.trilho} aria-label="Navegação principal">
       <Link href="/" className={estilos.marca} aria-label="DEVHub, início">
-        <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true">
-          <rect x="4" y="3" width="22" height="24" rx="3" fill="var(--roxo-texto)" transform="rotate(-6 15 15)" />
-          <rect x="7.5" y="6.5" width="15" height="17" rx="1.5" fill="none" stroke="var(--trilho)" strokeWidth="1.6" transform="rotate(-6 15 15)" />
-          <path d="M11 19.5V10.5h3.2a4.5 4.5 0 0 1 0 9Z" fill="var(--trilho)" transform="rotate(-6 15 15)" />
-        </svg>
+        <Emblema nome="marca" tamanho={30} />
         <span>DEVHub</span>
       </Link>
 

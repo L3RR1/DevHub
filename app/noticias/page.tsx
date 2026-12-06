@@ -9,6 +9,7 @@ import { Casca } from "@/components/Casca";
 import { ItemNoticia, Manchete } from "@/components/noticias/ListaNoticias";
 import { AtualizarAgora } from "@/components/noticias/Formularios";
 import { Recarregar } from "@/components/noticias/Recarregar";
+import { Emblema } from "@/components/Emblema";
 import base from "@/components/Interno.module.css";
 import estilos from "@/components/noticias/Noticias.module.css";
 
@@ -76,7 +77,8 @@ async function Conteudo({ searchParams }: { searchParams: Busca }) {
   return (
     <>
       <header className={base.topo}>
-        <div>
+        <div className={base.comEmblema}>
+          <Emblema nome="noticias" />
           <h1 className={base.titulo}>Notícias</h1>
           <p className={base.descricao}>
             Desenvolvimento, IA, negócios, futebol e jogos, das melhores fontes. Atualiza sozinho a cada 15 minutos.

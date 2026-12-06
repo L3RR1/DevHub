@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import QRCode from "qrcode";
 import { exigirSessaoPendente, prepararTotp } from "@/lib/auth";
 import { FormularioAtivarMfa } from "@/components/acesso/Formularios";
+import { Emblema } from "@/components/Emblema";
 import estilos from "../acesso.module.css";
 
 export const metadata = { title: "Autenticação em duas etapas · DEVHub" };
@@ -10,6 +11,7 @@ export const metadata = { title: "Autenticação em duas etapas · DEVHub" };
 export default function PaginaConfigurarMfa() {
   return (
     <>
+      <Emblema nome="mfa" tamanho={72} className={estilos.emblema} />
       <h1 className={estilos.titulo}>Ative a autenticação em duas etapas</h1>
       <p className={estilos.ajuda}>
         Todo acesso ao DEVHub pede um código do app autenticador, além da senha. Use Google Authenticator, Microsoft

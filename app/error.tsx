@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { TriangleAlert } from "lucide-react";
+import { Emblema } from "@/components/Emblema";
 import interno from "@/components/Interno.module.css";
 import estilos from "@/components/Erro.module.css";
 
@@ -15,7 +15,7 @@ export default function Erro({ error, retry }: { error: unknown; retry: () => vo
   return (
     <main className={estilos.tela}>
       <div className={estilos.cartao} role="alert">
-        <TriangleAlert size={32} color="var(--lavanda-texto)" aria-hidden="true" />
+        <Emblema nome="erro" tamanho={96} className={interno.emblemaAviso} />
         <h1 className={interno.titulo} style={{ marginTop: "var(--e-3)" }}>
           Algo deu errado ao abrir esta página
         </h1>

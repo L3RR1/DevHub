@@ -7,6 +7,7 @@ import { ferramentaPorSlug } from "@/lib/ferramentas";
 import { ferramentasOcultas } from "@/lib/ferramentasOcultas";
 import { Casca } from "@/components/Casca";
 import { Ferramenta } from "@/components/ferramentas/Ferramenta";
+import { Emblema, type NomeEmblema } from "@/components/Emblema";
 import base from "@/components/Interno.module.css";
 
 export async function generateMetadata({ params }: PageProps<"/ferramentas/[slug]">) {
@@ -41,7 +42,8 @@ async function Conteudo({ params }: { params: Promise<{ slug: string }> }) {
   return (
     <>
       <header className={base.topo}>
-        <div>
+        <div className={base.comEmblema}>
+          <Emblema nome={ferramenta.slug as NomeEmblema} />
           <h1 className={base.titulo}>{ferramenta.nome}</h1>
           <p className={base.descricao}>
             {ferramenta.descricao}

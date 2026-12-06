@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import Link from "next/link";
-import { ShieldOff } from "lucide-react";
+import { Emblema } from "@/components/Emblema";
 import { usuarioOpcional } from "@/lib/auth";
 import { Casca } from "@/components/Casca";
 import estilos from "@/components/Interno.module.css";
@@ -11,7 +11,7 @@ export default function SemAcesso() {
   return (
     <Casca ativo="">
       <main className={estilos.principal}>
-        <ShieldOff size={32} color="var(--roxo-texto)" aria-hidden="true" />
+        <Emblema nome="sem-acesso" tamanho={96} className={estilos.emblemaAviso} />
         <h1 className={estilos.titulo} style={{ marginTop: "var(--e-3)" }}>
           Seu perfil não tem acesso a esta página
         </h1>

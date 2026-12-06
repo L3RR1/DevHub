@@ -16,6 +16,18 @@
   margin-bottom: var(--e-6);
 }
 
+/* Saudação com o emblema do Início à esquerda. */
+.saudacao {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: var(--e-4);
+  align-items: center;
+}
+
+.saudacao > img {
+  grid-row: span 2;
+}
+
 .titulo {
   font-size: var(--t-pagina);
   font-weight: 600;

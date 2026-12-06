@@ -23,6 +23,31 @@
   text-wrap: balance;
 }
 
+/* Cabeçalho com emblema da marca: ilustração à esquerda, título e descrição à direita. */
+.comEmblema {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: var(--e-4);
+  align-items: center;
+}
+
+.comEmblema > img {
+  grid-row: span 2;
+  align-self: center;
+}
+
+/* Emblema grande no topo das telas de aviso (erro, 404, sem acesso). */
+.emblemaAviso {
+  display: block;
+}
+
+@media (max-width: 560px) {
+  .comEmblema > img {
+    width: 44px;
+    height: 44px;
+  }
+}
+
 .descricao {
   max-width: 68ch;
   margin-top: var(--e-1);

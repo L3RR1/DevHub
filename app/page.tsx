@@ -11,6 +11,7 @@ import { permissoesDoPerfil } from "@/lib/permissoes";
 import { listarNoticias, listarTemas } from "@/lib/noticias";
 import { haQuanto } from "@/lib/formatos";
 import { Album } from "@/components/rankings/Album";
+import { Emblema } from "@/components/Emblema";
 import estilos from "./page.module.css";
 
 const fusoSP = "America/Sao_Paulo";
@@ -80,7 +81,8 @@ async function Conteudo() {
   return (
       <main className={estilos.principal}>
         <header className={estilos.topo}>
-          <div>
+          <div className={estilos.saudacao}>
+            <Emblema nome="inicio" />
             <h1 className={estilos.titulo}>{saudacao()}, {usuario.nome.split(" ")[0]}</h1>
             <p className={estilos.data}>
               {capitalizar(fmtDiaSemana.format(hoje))}

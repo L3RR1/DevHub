@@ -13,6 +13,7 @@ import {
 import { diasEntre, hojeEmSP, iso, quando } from "@/lib/datas";
 import { capitalizar } from "@/lib/formatos";
 import { Casca } from "@/components/Casca";
+import { Emblema } from "@/components/Emblema";
 import base from "@/components/Interno.module.css";
 import estilos from "@/components/calendario/Calendario.module.css";
 
@@ -105,7 +106,8 @@ async function Conteudo({ searchParams }: { searchParams: Busca }) {
   return (
     <>
       <header className={base.topo}>
-        <div>
+        <div className={base.comEmblema}>
+          <Emblema nome="calendario" />
           <h1 className={base.titulo}>Calendário</h1>
           <p className={base.descricao}>
             Feriados da cidade de São Paulo (nacionais, estaduais e municipais) e as marcações do time: férias, folgas e
