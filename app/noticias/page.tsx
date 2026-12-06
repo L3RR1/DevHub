@@ -1,7 +1,6 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { after } from "next/server";
 import { ChevronRight, Settings2 } from "lucide-react";
 import { exigirVisualizacao } from "@/lib/permissoes";
 import { coletarSeVencido, estadoColeta, listarFontes, listarNoticias, listarTemas, type Noticia } from "@/lib/noticias";
@@ -65,9 +64,8 @@ async function Conteudo({ searchParams }: { searchParams: Busca }) {
     // Primeira vez: espera a primeira busca para não abrir vazio.
     await coletarSeVencido();
     coleta = await estadoColeta();
-  } else {
-    after(() => coletarSeVencido().catch((e) => console.error("[noticias] coleta:", e)));
   }
+  // Depois disso, a coleta roda sozinha a cada 15 minutos (instrumentation.ts).
   const buscando = !!coleta.iniciadaEm && (!coleta.concluidaEm || coleta.concluidaEm < coleta.iniciadaEm);
 
   const temas = (await listarTemas()).filter((t) => t.fontes > 0);

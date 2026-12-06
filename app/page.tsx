@@ -1,7 +1,6 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { io } from "next/cache";
-import { after } from "next/server";
 import { CalendarPlus, Lock, Plus, Star, Wrench } from "lucide-react";
 import { Casca } from "@/components/Casca";
 import { exigirUsuario } from "@/lib/auth";
@@ -9,7 +8,7 @@ import { proximosEventos } from "@/lib/calendario";
 import { diasEntre, hojeEmSP, quando } from "@/lib/datas";
 import { itensPontuados, listarRankings } from "@/lib/rankings";
 import { permissoesDoPerfil } from "@/lib/permissoes";
-import { coletarSeVencido, listarNoticias, listarTemas } from "@/lib/noticias";
+import { listarNoticias, listarTemas } from "@/lib/noticias";
 import { haQuanto } from "@/lib/formatos";
 import { Album } from "@/components/rankings/Album";
 import estilos from "./page.module.css";
@@ -65,7 +64,6 @@ async function Conteudo() {
   const [temasNoticia, recentes] = verNoticias
     ? await Promise.all([listarTemas(), listarNoticias({ limite: 60 })])
     : [[], []];
-  if (verNoticias) after(() => coletarSeVencido().catch((e) => console.error("[noticias] coleta:", e)));
   // A mais recente de cada tema.
   const manchetes = temasNoticia
     .map((t) => ({ tema: t, n: recentes.find((n) => n.temaId === t.id) }))
