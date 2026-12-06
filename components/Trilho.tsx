@@ -13,10 +13,10 @@ import estilos from "./Trilho.module.css";
 
 const secoes: { href: string; rotulo: string; Icone: typeof House; cor: string; pagina?: ChavePagina }[] = [
   { href: "/", rotulo: "Início", Icone: House, cor: "var(--trilho-texto)" },
-  { href: "/rankings", rotulo: "Rankings", Icone: Trophy, cor: "var(--verde-texto)", pagina: "rankings" },
-  { href: "/calendario", rotulo: "Calendário", Icone: CalendarDays, cor: "var(--vermelho-texto)", pagina: "calendario" },
-  { href: "/noticias", rotulo: "Notícias", Icone: Newspaper, cor: "var(--azul-texto)", pagina: "noticias" },
-  { href: "/ferramentas", rotulo: "Ferramentas", Icone: Wrench, cor: "var(--amarelo)", pagina: "ferramentas" },
+  { href: "/rankings", rotulo: "Rankings", Icone: Trophy, cor: "var(--uva-texto)", pagina: "rankings" },
+  { href: "/calendario", rotulo: "Calendário", Icone: CalendarDays, cor: "var(--ameixa-texto)", pagina: "calendario" },
+  { href: "/noticias", rotulo: "Notícias", Icone: Newspaper, cor: "var(--anil-texto)", pagina: "noticias" },
+  { href: "/ferramentas", rotulo: "Ferramentas", Icone: Wrench, cor: "var(--lavanda)", pagina: "ferramentas" },
 ];
 
 const administracao = [

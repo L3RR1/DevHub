@@ -12,8 +12,12 @@
   justify-content: space-between;
   gap: var(--e-6);
   padding: var(--e-6);
-  background: var(--trilho);
+  background:
+    radial-gradient(120% 80% at 0% 100%, #3a1d7a 0%, transparent 60%),
+    radial-gradient(90% 70% at 100% 0%, #2e1663 0%, transparent 55%),
+    var(--trilho);
   color: var(--trilho-texto);
+  overflow: hidden;
 }
 
 .marca {
@@ -25,65 +29,30 @@
   font-weight: 700;
 }
 
+/* Lâminas sobrepostas em tons de roxo */
 .pilha {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 160px));
-  gap: var(--e-4);
+  position: relative;
+  width: min(100%, 280px);
+  aspect-ratio: 1;
   align-self: center;
 }
 
-.fig {
-  display: flex;
-  flex-direction: column;
-  gap: var(--e-2);
-  min-height: 112px;
-  padding: 0 var(--e-3) var(--e-3) 0;
-  border: 1px solid var(--borda-figurinha);
-  border-radius: var(--raio);
-  background: var(--papel-2);
-  box-shadow: var(--sombra);
-  color: var(--tinta);
-  font-weight: 600;
-  overflow: hidden;
+.lamina {
+  position: absolute;
+  inset: 12%;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: var(--sombra-elevada);
 }
 
-.fig:nth-child(1) { transform: rotate(-3deg); }
-.fig:nth-child(2) { transform: rotate(2deg) translateY(10px); }
-.fig:nth-child(3) { transform: rotate(1.5deg); }
-.fig:nth-child(4) { transform: rotate(-2deg) translateY(10px); }
-
-.fig::before {
-  content: "";
-  display: block;
-  height: 26px;
-  margin-right: calc(-1 * var(--e-3));
-}
-
-.figVerde::before { background: var(--verde); }
-.figVermelho::before { background: var(--vermelho); }
-.figAzul::before { background: var(--azul); }
-.figAmarelo::before { background: var(--amarelo); }
-
-.figNum {
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  margin-top: -26px;
-  border-radius: 0 0 var(--raio-pequeno) 0;
-  background: var(--papel-2);
-  font-family: var(--font-numero), sans-serif;
-  font-size: 1.625rem;
-  font-weight: 700;
-  line-height: 1;
-}
-
-.fig > :not(.figNum) {
-  padding-left: var(--e-3);
-}
-
-.fig {
-  padding-left: 0;
+.lamina:nth-child(1) { background: var(--anil); transform: rotate(-14deg) translate(-14%, 6%); opacity: 0.55; }
+.lamina:nth-child(2) { background: var(--uva); transform: rotate(-4deg) translate(-4%, 2%); opacity: 0.75; }
+.lamina:nth-child(3) { background: var(--roxo); transform: rotate(6deg) translate(6%, -3%); }
+.lamina:nth-child(4) {
+  inset: 34%;
+  background: var(--lavanda);
+  transform: rotate(14deg) translate(30%, -30%);
+  border-radius: 12px;
 }
 
 .lema {
@@ -249,13 +218,13 @@
 }
 
 .erro {
-  background: var(--vermelho-tinta);
-  color: var(--vermelho-texto);
+  background: var(--ameixa-tinta);
+  color: var(--ameixa-texto);
 }
 
 .sucesso {
-  background: var(--verde-tinta);
-  color: var(--verde-texto);
+  background: var(--uva-tinta);
+  color: var(--uva-texto);
 }
 
 /* Configuração do MFA */
@@ -336,15 +305,59 @@
   }
 
   .capa {
-    flex-direction: row;
-    align-items: center;
-    padding: var(--e-4);
-  }
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--e-6);
+  padding: var(--e-6);
+  background:
+    radial-gradient(120% 80% at 0% 100%, #3a1d7a 0%, transparent 60%),
+    radial-gradient(90% 70% at 100% 0%, #2e1663 0%, transparent 55%),
+    var(--trilho);
+  color: var(--trilho-texto);
+  overflow: hidden;
+}
 
-  .pilha,
-  .lema {
-    display: none;
-  }
+.marca {
+  display: flex;
+  align-items: center;
+  gap: var(--e-2);
+  font-family: var(--font-numero), sans-serif;
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+/* Lâminas sobrepostas em tons de roxo */
+.pilha {
+  position: relative;
+  width: min(100%, 280px);
+  aspect-ratio: 1;
+  align-self: center;
+}
+
+.lamina {
+  position: absolute;
+  inset: 12%;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: var(--sombra-elevada);
+}
+
+.lamina:nth-child(1) { background: var(--anil); transform: rotate(-14deg) translate(-14%, 6%); opacity: 0.55; }
+.lamina:nth-child(2) { background: var(--uva); transform: rotate(-4deg) translate(-4%, 2%); opacity: 0.75; }
+.lamina:nth-child(3) { background: var(--roxo); transform: rotate(6deg) translate(6%, -3%); }
+.lamina:nth-child(4) {
+  inset: 34%;
+  background: var(--lavanda);
+  transform: rotate(14deg) translate(30%, -30%);
+  border-radius: 12px;
+}
+
+.lema {
+  color: var(--trilho-texto-2);
+  font-size: var(--t-titulo);
+  font-weight: 500;
+}
 
   .area {
     place-items: start center;

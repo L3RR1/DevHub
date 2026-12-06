@@ -1,4 +1,4 @@
-﻿:root {
+:root {
   /* Núcleo roxo: trilho (capa do álbum), marca e ação primária */
   --trilho: #24114f;
   --trilho-hover: #331a6e;
@@ -24,28 +24,28 @@
   --tinta-3: #948ca9;
   --sobre-cor: #ffffff;
 
-  /* Cores de seção (páginas do álbum) */
-  --verde: #0e7a4b;
-  --verde-texto: #62d6a0;
-  --verde-tinta: #10291f;
-  --verde-sobre: #e4f4ea;
-  --vermelho: #c81f36;
-  --vermelho-texto: #ff8e9c;
-  --vermelho-tinta: #351219;
-  --vermelho-sobre: #ffedf0;
-  --azul: #2f55d4;
-  --azul-texto: #a2b7ff;
-  --azul-tinta: #161f45;
-  --azul-sobre: #e6ebfa;
-  --amarelo: #ffcf33;
-  --amarelo-texto: #ffda66;
-  --amarelo-tinta: #332a0c;
+  /* Tons de roxo por seção: tudo na mesma família, variando só o matiz (anil → violeta → uva → ameixa) */
+  --uva: #7f35c2;
+  --uva-texto: #d3aaff;
+  --uva-tinta: #241638;
+  --uva-sobre: #f4eaff;
+  --ameixa: #9c2c9a;
+  --ameixa-texto: #f0a8ec;
+  --ameixa-tinta: #2c1430;
+  --ameixa-sobre: #fdeafc;
+  --anil: #4a3cc9;
+  --anil-texto: #b3abff;
+  --anil-tinta: #1b1844;
+  --anil-sobre: #eceaff;
+  --lavanda: #c8b5ff;
+  --lavanda-texto: #d9ccff;
+  --lavanda-tinta: #282040;
 
-  /* Ouro: só a figurinha do líder (a "brilhante" do álbum) */
-  --ouro: #f2b705;
-  --ouro-tinta: #2a2210;
-  --ouro-filete: #4d3f16;
-  --sobre-ouro: #1a1405;
+  /* Pérola: só a figurinha do líder (a "brilhante" do álbum) */
+  --perola: #e6dbff;
+  --perola-tinta: #251e3a;
+  --perola-filete: #4e4370;
+  --sobre-perola: #1a1130;
 
   /* Forma */
   --raio: 6px;
@@ -120,7 +120,7 @@ button {
 }
 
 :focus-visible {
-  outline: 3px solid var(--amarelo);
+  outline: 3px solid var(--lavanda);
   outline-offset: 2px;
   border-radius: var(--raio-pequeno);
 }
@@ -150,11 +150,11 @@ svg {
 }
 
 /* Cor por tipo (marcações, legendas, etiquetas): define --c-fundo, --c-texto e --c-forte. */
-[data-cor="vermelho"] { --c-fundo: var(--vermelho-tinta); --c-texto: var(--vermelho-texto); --c-forte: var(--vermelho); }
+[data-cor="vermelho"] { --c-fundo: var(--ameixa-tinta); --c-texto: var(--ameixa-texto); --c-forte: var(--ameixa); }
 [data-cor="roxo"] { --c-fundo: var(--roxo-tinta); --c-texto: var(--roxo-texto); --c-forte: var(--roxo); }
-[data-cor="azul"] { --c-fundo: var(--azul-tinta); --c-texto: var(--azul-texto); --c-forte: var(--azul); }
-[data-cor="amarelo"] { --c-fundo: var(--amarelo-tinta); --c-texto: var(--amarelo-texto); --c-forte: var(--amarelo); }
-[data-cor="verde"] { --c-fundo: var(--verde-tinta); --c-texto: var(--verde-texto); --c-forte: var(--verde); }
+[data-cor="azul"] { --c-fundo: var(--anil-tinta); --c-texto: var(--anil-texto); --c-forte: var(--anil); }
+[data-cor="amarelo"] { --c-fundo: var(--lavanda-tinta); --c-texto: var(--lavanda-texto); --c-forte: var(--lavanda); }
+[data-cor="verde"] { --c-fundo: var(--uva-tinta); --c-texto: var(--uva-texto); --c-forte: var(--uva); }
 
 @keyframes girar {
   to { transform: rotate(360deg); }

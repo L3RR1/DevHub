@@ -17,7 +17,7 @@
   justify-content: space-between;
   gap: var(--e-3);
   padding: var(--e-4) var(--e-5);
-  background: var(--verde);
+  background: var(--uva);
   color: var(--sobre-cor);
 }
 
@@ -33,7 +33,7 @@
 
 .faixaSub {
   margin-top: 2px;
-  color: var(--verde-sobre);
+  color: var(--uva-sobre);
   font-size: var(--t-pequeno);
 }
 
@@ -42,7 +42,7 @@
 }
 
 .contador {
-  color: var(--verde-sobre);
+  color: var(--uva-sobre);
   font-size: var(--t-pequeno);
 }
 
@@ -130,8 +130,8 @@
   min-width: 56px;
   height: 48px;
   border-radius: var(--raio-pequeno);
-  background: var(--verde-tinta);
-  color: var(--verde-texto);
+  background: var(--uva-tinta);
+  color: var(--uva-texto);
   font-family: var(--font-numero), sans-serif;
   font-size: 1.625rem;
   font-weight: 700;
@@ -187,8 +187,8 @@
   margin-bottom: var(--e-2);
   padding: 2px var(--e-2);
   border-radius: var(--raio-pequeno);
-  background: var(--verde-tinta);
-  color: var(--verde-texto);
+  background: var(--uva-tinta);
+  color: var(--uva-texto);
   font-size: var(--t-pequeno);
   font-weight: 600;
 }
@@ -220,7 +220,7 @@
   gap: var(--e-3);
   min-height: 34px;
   padding: 0 var(--e-3) 0 0;
-  background: var(--verde);
+  background: var(--uva);
   color: var(--sobre-cor);
   font-size: var(--t-pequeno);
   font-weight: 600;
@@ -234,7 +234,7 @@
   margin-bottom: -12px;
   border-radius: 0 0 var(--raio-pequeno) 0;
   background: var(--papel-2);
-  color: var(--verde-texto);
+  color: var(--uva-texto);
   font-family: var(--font-numero), sans-serif;
   font-size: 2.25rem;
   font-weight: 700;
@@ -270,13 +270,13 @@
 }
 
 .seloLider {
-  border: 2px solid var(--ouro);
-  background: var(--ouro-tinta);
+  border: 2px solid var(--perola);
+  background: var(--perola-tinta);
 }
 
 .seloLider .seloPosicao {
-  background: var(--ouro);
-  color: var(--sobre-ouro);
+  background: var(--perola);
+  color: var(--sobre-perola);
 }
 
 .seloVazio {
@@ -362,7 +362,7 @@
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: var(--verde-texto);
+  background: var(--uva-texto);
 }
 
 .sucessoAvaliacao {
@@ -449,7 +449,7 @@
   place-items: center;
   min-width: 52px;
   height: 40px;
-  color: var(--verde-texto);
+  color: var(--uva-texto);
   font-family: var(--font-numero), sans-serif;
   font-size: 1.25rem;
   font-weight: 700;
@@ -557,14 +557,14 @@
 }
 
 .segmento input:checked + span {
-  border-color: var(--verde-texto);
-  background: var(--verde);
+  border-color: var(--uva-texto);
+  background: var(--uva);
   color: var(--sobre-cor);
   transform: translateY(-1px);
 }
 
 .segmento input:focus-visible + span {
-  outline: 3px solid var(--amarelo);
+  outline: 3px solid var(--lavanda);
   outline-offset: 2px;
 }
 

@@ -164,12 +164,12 @@
 }
 
 .botaoPerigo {
-  border: 1px solid var(--vermelho-texto);
-  color: var(--vermelho-texto);
+  border: 1px solid var(--ameixa-texto);
+  color: var(--ameixa-texto);
 }
 
 .botaoPerigo:hover {
-  background: var(--vermelho-tinta);
+  background: var(--ameixa-tinta);
 }
 
 .botao:disabled,
@@ -286,13 +286,13 @@ select.entrada {
 }
 
 .erro {
-  background: var(--vermelho-tinta);
-  color: var(--vermelho-texto);
+  background: var(--ameixa-tinta);
+  color: var(--ameixa-texto);
 }
 
 .sucesso {
-  background: var(--verde-tinta);
-  color: var(--verde-texto);
+  background: var(--uva-tinta);
+  color: var(--uva-texto);
 }
 
 /* Selos de estado */
@@ -314,13 +314,13 @@ select.entrada {
 }
 
 .seloVerde {
-  background: var(--verde-tinta);
-  color: var(--verde-texto);
+  background: var(--uva-tinta);
+  color: var(--uva-texto);
 }
 
 .seloAmarelo {
-  background: var(--amarelo-tinta);
-  color: var(--amarelo-texto);
+  background: var(--lavanda-tinta);
+  color: var(--lavanda-texto);
 }
 
 .seloCinza {
@@ -482,7 +482,7 @@ select.entrada {
 }
 
 .botaoLink:hover {
-  color: var(--vermelho-texto);
+  color: var(--ameixa-texto);
 }
 
 textarea.entrada {

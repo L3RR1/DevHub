@@ -2,7 +2,7 @@
 
 export type Cor = "roxo" | "azul" | "amarelo" | "verde";
 export const CORES: Cor[] = ["roxo", "azul", "amarelo", "verde"];
-export const NOME_COR: Record<Cor, string> = { roxo: "Roxo", azul: "Azul", amarelo: "Amarelo", verde: "Verde" };
+export const NOME_COR: Record<Cor, string> = { roxo: "Violeta", azul: "Anil", amarelo: "Lavanda", verde: "Uva" };
 
 const FUSO_SP = "America/Sao_Paulo";
 

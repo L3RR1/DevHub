@@ -15,7 +15,7 @@ export default function Erro({ error, retry }: { error: unknown; retry: () => vo
   return (
     <main className={estilos.tela}>
       <div className={estilos.cartao} role="alert">
-        <TriangleAlert size={32} color="var(--amarelo-texto)" aria-hidden="true" />
+        <TriangleAlert size={32} color="var(--lavanda-texto)" aria-hidden="true" />
         <h1 className={interno.titulo} style={{ marginTop: "var(--e-3)" }}>
           Algo deu errado ao abrir esta página
         </h1>

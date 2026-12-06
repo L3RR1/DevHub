@@ -23,7 +23,7 @@ export default function PaginaTipos() {
             <h1 className={base.titulo}>Tipos de marcação</h1>
             <p className={base.descricao}>
               Cada tipo tem uma cor no calendário. “De uma pessoa” liga a marcação a alguém do time, como as férias de
-              cada membro. O vermelho é reservado aos feriados.
+              cada membro. O tom ameixa é reservado aos feriados.
             </p>
           </div>
         </header>

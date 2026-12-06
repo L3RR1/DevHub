@@ -13,26 +13,15 @@ export default function LayoutAcesso({ children }: { children: React.ReactNode }
           DEVHub
         </div>
 
+        {/* Composição abstrata: não revela o que existe depois do login. */}
         <div className={estilos.pilha}>
-          <span className={`${estilos.fig} ${estilos.figVerde}`}>
-            <span className={estilos.figNum}>1</span>
-            Rankings
-          </span>
-          <span className={`${estilos.fig} ${estilos.figVermelho}`}>
-            <span className={estilos.figNum}>2</span>
-            Calendário
-          </span>
-          <span className={`${estilos.fig} ${estilos.figAzul}`}>
-            <span className={estilos.figNum}>3</span>
-            Notícias
-          </span>
-          <span className={`${estilos.fig} ${estilos.figAmarelo}`}>
-            <span className={estilos.figNum}>4</span>
-            Ferramentas
-          </span>
+          <span className={estilos.lamina} />
+          <span className={estilos.lamina} />
+          <span className={estilos.lamina} />
+          <span className={estilos.lamina} />
         </div>
 
-        <p className={estilos.lema}>O hub de ferramentas do time.</p>
+        <p className={estilos.lema}>Acesso restrito.</p>
       </aside>
 
       <main className={estilos.area}>

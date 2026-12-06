@@ -20,12 +20,12 @@
 
 .contagem {
   padding: var(--e-5);
-  background: var(--vermelho);
+  background: var(--ameixa);
   color: var(--sobre-cor);
 }
 
 .contagemRotulo {
-  color: var(--vermelho-sobre);
+  color: var(--ameixa-sobre);
   font-weight: 600;
 }
 
@@ -53,7 +53,7 @@
 }
 
 .contagemData {
-  color: var(--vermelho-sobre);
+  color: var(--ameixa-sobre);
   font-size: var(--t-pequeno);
 }
 
@@ -247,15 +247,15 @@ a.agendaTitulo:hover {
 }
 
 .feriadoDia {
-  background: color-mix(in srgb, var(--vermelho-tinta) 70%, transparent);
+  background: color-mix(in srgb, var(--ameixa-tinta) 70%, transparent);
 }
 
 .feriadoDia .numeroDia {
-  color: var(--vermelho-texto);
+  color: var(--ameixa-texto);
 }
 
 .hoje.feriadoDia .numeroDia {
-  background: var(--vermelho);
+  background: var(--ameixa);
   color: var(--sobre-cor);
 }
 
@@ -461,7 +461,7 @@ a.chip:hover {
 }
 
 .corOpcao input:focus-visible + span {
-  outline: 3px solid var(--amarelo);
+  outline: 3px solid var(--lavanda);
   outline-offset: 3px;
 }
 

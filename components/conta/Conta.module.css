@@ -52,7 +52,7 @@
 }
 
 .arquivo:focus-visible + label {
-  outline: 3px solid var(--amarelo);
+  outline: 3px solid var(--lavanda);
   outline-offset: 2px;
 }
 
@@ -110,7 +110,7 @@
 }
 
 .alerta {
-  color: var(--amarelo-texto);
+  color: var(--lavanda-texto);
 }
 
 /* Códigos de recuperação */

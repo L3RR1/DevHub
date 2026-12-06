@@ -10,8 +10,8 @@ export const metadata = { title: "Entrar · DEVHub" };
 export default function PaginaEntrar() {
   return (
     <>
-      <h1 className={estilos.titulo}>Entrar no DEVHub</h1>
-      <p className={estilos.ajuda}>Use seu e-mail e senha. Depois, confirme com o código do app autenticador.</p>
+      <h1 className={estilos.titulo}>Entrar</h1>
+      <p className={estilos.ajuda}>Informe suas credenciais para continuar.</p>
       <Suspense fallback={null}>
         <Entrar />
       </Suspense>

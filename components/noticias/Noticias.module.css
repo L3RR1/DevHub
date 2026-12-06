@@ -47,7 +47,7 @@
 }
 
 .abas a[aria-current="page"] {
-  background: var(--azul);
+  background: var(--anil);
   color: var(--sobre-cor);
 }
 
@@ -70,14 +70,14 @@
 }
 
 .fontesFiltro a:hover {
-  border-color: var(--azul-texto);
+  border-color: var(--anil-texto);
   color: var(--tinta);
 }
 
 .fontesFiltro a[aria-current="page"] {
-  border-color: var(--azul);
-  background: var(--azul-tinta);
-  color: var(--azul-texto);
+  border-color: var(--anil);
+  background: var(--anil-tinta);
+  color: var(--anil-texto);
 }
 
 /* Primeira página: um bloco por tema */
@@ -88,7 +88,7 @@
 }
 
 .bloco {
-  border-top: 3px solid var(--azul);
+  border-top: 3px solid var(--anil);
   padding-top: var(--e-4);
 }
 
@@ -109,7 +109,7 @@
   display: inline-flex;
   align-items: center;
   gap: 2px;
-  color: var(--azul-texto);
+  color: var(--anil-texto);
   font-size: var(--t-pequeno);
   font-weight: 600;
   white-space: nowrap;
@@ -187,7 +187,7 @@
 
 .titulo:hover,
 .mancheteTitulo a:hover {
-  color: var(--azul-texto);
+  color: var(--anil-texto);
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
@@ -220,7 +220,7 @@
 }
 
 .fonte {
-  color: var(--azul-texto);
+  color: var(--anil-texto);
   font-weight: 600;
 }
 
@@ -327,15 +327,15 @@
   width: 8px;
   height: 8px;
   border-radius: 999px;
-  background: var(--verde);
+  background: var(--uva);
 }
 
 .saude[data-estado="erro"] {
-  color: var(--vermelho-texto);
+  color: var(--ameixa-texto);
 }
 
 .saude[data-estado="erro"]::before {
-  background: var(--vermelho);
+  background: var(--ameixa);
 }
 
 .saude[data-estado="pausada"]::before,

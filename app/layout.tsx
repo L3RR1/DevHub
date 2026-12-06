@@ -16,7 +16,7 @@ const barlowCondensed = Barlow_Condensed({
 
 export const metadata: Metadata = {
   title: "DEVHub",
-  description: "O hub de ferramentas do time: rankings, calendário, notícias e mais.",
+  description: "Acesso restrito.",
 };
 
 export const viewport: Viewport = {

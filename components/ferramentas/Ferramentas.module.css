@@ -18,7 +18,7 @@
   justify-content: space-between;
   gap: var(--e-3);
   padding: var(--e-4) var(--e-5);
-  background: var(--amarelo);
+  background: var(--lavanda);
   color: var(--fundo);
 }
 
@@ -66,7 +66,7 @@
 }
 
 .figurinha:hover {
-  border-color: var(--amarelo-texto);
+  border-color: var(--lavanda-texto);
   transform: translateY(-2px);
 }
 
@@ -76,8 +76,8 @@
   width: 40px;
   height: 40px;
   border-radius: var(--raio-pequeno);
-  background: var(--amarelo-tinta);
-  color: var(--amarelo-texto);
+  background: var(--lavanda-tinta);
+  color: var(--lavanda-texto);
 }
 
 .figurinha strong {
@@ -227,7 +227,7 @@
 }
 
 .segmento label:has(input:focus-visible) {
-  outline: 3px solid var(--amarelo);
+  outline: 3px solid var(--lavanda);
   outline-offset: 2px;
 }
 
@@ -263,11 +263,11 @@
 }
 
 .statusOk {
-  color: var(--verde-texto);
+  color: var(--uva-texto);
 }
 
 .statusRuim {
-  color: var(--vermelho-texto);
+  color: var(--ameixa-texto);
 }
 
 .senha {

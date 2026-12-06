@@ -140,8 +140,8 @@
   flex-shrink: 0;
   padding: 2px var(--e-2);
   border-radius: var(--raio-pequeno);
-  background: var(--amarelo-tinta);
-  color: var(--amarelo-texto);
+  background: var(--lavanda-tinta);
+  color: var(--lavanda-texto);
   font-size: 0.75rem;
   font-weight: 600;
   white-space: nowrap;
@@ -180,21 +180,21 @@
 }
 
 .paginaVerde {
-  background: var(--verde);
+  background: var(--uva);
 }
 
 .paginaAzul {
-  background: var(--azul);
+  background: var(--anil);
 }
 
 .paginaSub {
   margin-top: 2px;
-  color: var(--verde-sobre);
+  color: var(--uva-sobre);
   font-size: var(--t-pequeno);
 }
 
 .paginaAzul .paginaSub {
-  color: var(--azul-sobre);
+  color: var(--anil-sobre);
 }
 
 .semQuebra {
@@ -209,7 +209,7 @@
 }
 
 .contador {
-  color: var(--verde-sobre);
+  color: var(--uva-sobre);
   font-size: var(--t-pequeno);
 }
 
@@ -236,14 +236,14 @@
 
 .contagem {
   padding: var(--e-5);
-  background: var(--vermelho);
+  background: var(--ameixa);
   color: var(--sobre-cor);
 }
 
 .contagemRotulo {
   font-size: var(--t-corpo);
   font-weight: 600;
-  color: var(--vermelho-sobre);
+  color: var(--ameixa-sobre);
 }
 
 .contagemNumero {
@@ -270,7 +270,7 @@
 }
 
 .contagemData {
-  color: var(--vermelho-sobre);
+  color: var(--ameixa-sobre);
   font-size: var(--t-pequeno);
 }
 
@@ -313,10 +313,10 @@
   font-weight: 700;
 }
 
-.dia[data-tom="vermelho"] { background: var(--vermelho-tinta); color: var(--vermelho-texto); }
-.dia[data-tom="azul"] { background: var(--azul-tinta); color: var(--azul-texto); }
-.dia[data-tom="amarelo"] { background: var(--amarelo-tinta); color: var(--amarelo-texto); }
-.dia[data-tom="verde"] { background: var(--verde-tinta); color: var(--verde-texto); }
+.dia[data-tom="vermelho"] { background: var(--ameixa-tinta); color: var(--ameixa-texto); }
+.dia[data-tom="azul"] { background: var(--anil-tinta); color: var(--anil-texto); }
+.dia[data-tom="amarelo"] { background: var(--lavanda-tinta); color: var(--lavanda-texto); }
+.dia[data-tom="verde"] { background: var(--uva-tinta); color: var(--uva-texto); }
 .dia[data-tom="roxo"] { background: var(--roxo-tinta); color: var(--roxo-texto); }
 
 a.agendaTitulo:hover {
@@ -388,15 +388,15 @@ a.agendaTitulo:hover {
   justify-self: start;
   padding: 2px var(--e-3);
   border-radius: 999px;
-  background: var(--azul-tinta);
-  color: var(--azul-texto);
+  background: var(--anil-tinta);
+  color: var(--anil-texto);
   font-size: var(--t-pequeno);
   font-weight: 600;
   white-space: nowrap;
 }
 
 .temaNoticia:hover {
-  background: var(--azul);
+  background: var(--anil);
   color: var(--sobre-cor);
 }
 
@@ -406,7 +406,7 @@ a.agendaTitulo:hover {
 }
 
 .manchete:hover {
-  color: var(--azul-texto);
+  color: var(--anil-texto);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
